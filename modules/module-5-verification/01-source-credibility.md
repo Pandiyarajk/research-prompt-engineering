@@ -320,6 +320,93 @@ advice (row 3) has no primary source yet. Both facts matter more than the label.
 
 ---
 
+## 🌍 Real-World Scenario
+
+**Role:** a backend developer at a fictional online bookshop, "Tailspin Books".
+
+**Context:** On a Monday morning a chat message goes round the team: "Critical security hole in our
+JSON parsing library, patch now!" It links to a news site summary. The developer has one hour before
+the release freeze and must decide: patch today, or schedule it for next sprint. All names, versions
+and scores below are illustrative.
+
+### The first try
+
+```
+Is there a critical vulnerability in our JSON parsing library? Should we patch?
+```
+
+**Sample output (shortened):**
+
+```
+Yes. A critical vulnerability (severity 9.8) allows remote code execution in
+all versions before 4.2. Security researchers recommend upgrading
+immediately. Source: the project's security advisory.
+```
+
+**What went wrong:** the answer sounds sure, but the developer cannot tell which page it read. When she
+opens the news summary, it says "up to 9.8" and "all versions". The project's own advisory, found by
+hand, lists only versions 3.0 to 3.9 and says the flaw needs a non-default setting turned on. The AI
+merged a news headline with a guess and labelled it "the project's advisory".
+
+### The fix: rate each source for each claim
+
+She pastes the text of three pages and asks for a rating per claim.
+
+```
+You are checking a security claim before a patch decision.
+Claims to check:
+  C1. Our library version (3.7) is affected.
+  C2. The flaw is exploitable in the default configuration.
+  C3. Severity is critical.
+Sources (full text pasted below, each with its URL):
+  S1. The project's own security advisory
+  S2. The public vulnerability database entry
+  S3. A news site summary
+For each claim and each source, answer WHO wrote it, HOW they know,
+WHEN it was published, WHY it was written, WHERE it appears. Then give a
+rating (High / Medium / Low) for that claim only, with one reason.
+If a source does not address a claim, write "SILENT". Quote the exact
+words you rely on. Do not use any page I did not paste.
+```
+
+**Sample output (shortened):**
+
+| Claim | Source | Rating | Reason | Quote |
+|---|---|---|---|---|
+| C1 | S1 advisory | High | Maintainers, first-hand | "Affected versions: 3.0 through 3.9" |
+| C1 | S3 news | Low | Second-hand, overstated | "all versions of the library" |
+| C2 | S1 advisory | High | Maintainers describe trigger | "only when the polymorphic type option is enabled" |
+| C2 | S2 database | SILENT | Does not mention configuration | (none) |
+| C3 | S2 database | High | Official score with vector | "Base score 8.1" |
+| C3 | S3 news | Low | Rounded up for the headline | "up to 9.8" |
+
+### Checking her own code
+
+The rating tells her which source to trust, not whether her service is exposed. One more prompt, with
+the relevant config file pasted (no secrets in it):
+
+```
+Here is our parser configuration. Using only the S1 quote for C2, is the
+trigger option enabled? Answer "enabled", "disabled" or "cannot tell",
+and quote the config line.
+```
+
+```
+disabled. Line 14: polymorphicTypes: false
+```
+
+### Outcome
+
+- Version 3.7 is affected (High, primary source), but the trigger option is off in her service.
+- She logs the patch as "this sprint, not today", with the advisory URL, publication date and access
+  date in the evidence log, and a note: "re-check if anyone turns on polymorphic types".
+- The team's chat message is corrected with a link to the primary advisory instead of the news story.
+
+**What this shows:** a news summary is a lead, not a source for severity or scope. Rating per claim
+turned a panic into a scheduled fix with a written reason.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |

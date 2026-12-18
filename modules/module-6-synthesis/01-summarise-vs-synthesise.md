@@ -281,6 +281,92 @@ wrong answer.
 
 ---
 
+## 🌍 Real-World Scenario
+
+**Role:** a QA engineer at a fictional payments start-up, "Woodgrove Pay".
+
+**Context:** A senior developer says in standup: "The checkout test is flaky because the test
+environment is slow. Just add a retry." The QA engineer has a week of CI logs, three past bug tickets
+and two team wiki pages about the test. She wants a synthesis that answers "is the flakiness really the
+environment?", not a summary of each document. All counts below are illustrative.
+
+### The first try
+
+```
+Summarise these CI logs, tickets and wiki pages about the checkout test.
+```
+
+**Sample output (shortened):**
+
+```
+The CI logs show the checkout test failed 9 times out of 60 runs. Ticket 1
+describes a timeout. Ticket 2 describes a missing confirmation message.
+Ticket 3 was closed as "environment issue". The wiki says the test uses a
+shared test account.
+```
+
+**What went wrong:** each sentence is true, and none answers the question. The summary repeats
+"environment issue" from ticket 3, which looks like support for the developer's claim. Nobody connects
+the shared test account to the failures.
+
+### The fix: ask for a synthesis against the claim
+
+```
+Claim to test: "The checkout test is flaky because the test environment
+is slow."
+Inputs: 60 CI runs (pasted as a table: run id, time, result, error
+message, duration), 3 tickets, 2 wiki pages.
+1. Group the 9 failures by error message.
+2. For each group, list the evidence for and against "slow
+   environment" (for example: duration near the timeout = for; fast
+   failure = against).
+3. Look for a pattern that links failures to anything else in the inputs
+   (time of day, parallel runs, shared data).
+4. Give one bottom line: supported, partly supported or not supported,
+   with a confidence label and the two strongest pieces of evidence.
+Cite run ids and ticket numbers for every point. Do not guess beyond the
+inputs.
+```
+
+**Sample output (shortened):**
+
+```
+Groups:
+  A. Timeout after 30 s (3 runs). Durations 29-30 s: FOR slow environment.
+  B. "Order already confirmed" (6 runs). Failed in under 4 s: AGAINST.
+Pattern: all 6 group B failures happened when another pipeline ran at
+the same minute (runs 12, 19, 27, 33, 41, 52). The wiki says both
+pipelines use the same shared test account.
+Bottom line: partly supported. Slowness explains 3 of 9 failures. The
+other 6 match a data clash on the shared account. Confidence: Medium
+(timing pattern is strong, but no run shows both pipelines' logs).
+```
+
+### Checking the pattern
+
+She opens two of the six runs and the other pipeline's history. Both overlap within a minute. She asks
+one follow-up:
+
+```
+If the shared account is the cause, what would we expect to see if each
+pipeline used its own account? Give a test we can run in one day.
+```
+
+The AI proposes running both pipelines in parallel 20 times with separate accounts and counting group
+B errors.
+
+### Outcome
+
+- The experiment shows zero group B failures with separate accounts (illustrative result).
+- The team adds per-pipeline test accounts instead of a blanket retry, which would have hidden a real
+  data clash that could also hit customers who pay twice in quick succession.
+- The 3 timeouts get their own ticket with the duration data attached.
+
+**What this shows:** a summary repeats what each document says. A synthesis tests a claim across all of
+them and finds the link no single document states.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |

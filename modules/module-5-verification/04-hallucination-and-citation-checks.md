@@ -323,6 +323,83 @@ The result is your **caveat list**. Module 6 uses it to set confidence labels.
 
 ---
 
+## 🌍 Real-World Scenario
+
+**Role:** a university student checking the references in a 2,000-word essay on urban heat islands.
+
+**Context:** The student used an AI to help find sources and draft the reference list. The essay is due
+on Friday, and the course handbook says invented references count as academic misconduct. The student
+has eight references to check. Titles, authors and journals below are fictional.
+
+### The first try
+
+```
+Give me five academic sources that show green roofs reduce city temperatures,
+with full references.
+```
+
+**Sample output (shortened):**
+
+```
+1. Marlow, J. and Okafor, T. (2021). "Green roofs and surface cooling in
+   dense cities." Journal of Urban Climate Studies, 14(3), 211-229.
+2. Pereira, L. (2019). "Rooftop vegetation and night-time heat."
+   Environmental Planning Review, 8(2), 45-60.
+...
+```
+
+**What went wrong:** the references look perfect: authors, volume, pages. When the student searches the
+library catalogue, reference 1 does not exist. The journal is real-sounding but has no volume 14.
+Reference 2 exists, but its abstract is about rooftop solar panels, not vegetation. The AI produced the
+shape of a reference, not a found one.
+
+### The fix: verify, do not generate
+
+The student changes the job. The AI no longer supplies references; it checks the ones the student
+found in the library database, using text the student pastes.
+
+```
+Below are my 8 references. For each, I have pasted the abstract or the
+first page that I downloaded from the library database.
+For each reference, check four things and answer each with
+Verified / Mismatch / Cannot check:
+  1. EXISTS: title, authors and year match the pasted page.
+  2. SAYS IT: the sentence in my essay that cites it (pasted below) is
+     supported by the pasted text. Quote the supporting words.
+  3. NOT OVERREACHING: my sentence does not claim more than the source
+     (for example "proves" when the source says "suggests").
+  4. DETAILS: journal, volume, pages and DOI match.
+Do not search the web. Do not suggest replacement sources. If the pasted
+text is not enough, say "Cannot check" and what I should open.
+```
+
+**Sample output (shortened):**
+
+| Ref | Exists | Says it | Overreach | Details | Note |
+|---|---|---|---|---|---|
+| 1 | Verified | Verified | Mismatch | Verified | Essay says "proves"; abstract says "is associated with" |
+| 4 | Verified | Mismatch | | Verified | Source measures roof surface, essay claims street air temperature |
+| 6 | Verified | Cannot check | | Mismatch | Pages differ (essay 12-30, page shows 112-130); open full text for the claim |
+
+### Fixing each finding
+
+- Ref 1: change "proves" to "is associated with".
+- Ref 4: the student rewrites the sentence to say "roof surface temperature", which is what the study
+  measured.
+- Ref 6: correct the page numbers, then read the results section to check the claim herself.
+- The two invented references from the first try never enter the essay.
+
+### Outcome
+
+All eight references were opened by the student, each claim matches its source, and the reference
+list was built from the library database, not from the AI. The student keeps the evidence log (quote,
+URL or DOI, access date) as proof of work in case a marker asks.
+
+**What this shows:** use the AI to check citations against text you found, never to produce them.
+"Exists" is only the first of four checks.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |

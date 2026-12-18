@@ -285,6 +285,86 @@ answer and the reader would not know the rule is unsettled.
 
 ---
 
+## 🌍 Real-World Scenario
+
+**Role:** a parent booking a family trip abroad and choosing travel insurance.
+
+**Context:** The family flies in four months. The parent asks an AI with web search about two things:
+the entry rules for the destination (a fictional country, "Veldoria") and what a fictional insurer,
+"Fabrikam Travel Cover", pays for a cancelled trip. Both are facts that change. All rules, prices and
+amounts below are illustrative.
+
+### The first try
+
+```
+What do I need to enter Veldoria, and does Fabrikam Travel Cover pay out if
+we cancel because a child gets sick?
+```
+
+**Sample output (shortened):**
+
+```
+Visitors from your country can enter Veldoria without a visa for up to 90
+days. Your passport must be valid for the length of your stay.
+Fabrikam Travel Cover's standard plan reimburses cancellation up to 5,000
+per trip, including illness of a family member.
+```
+
+**What went wrong:** nothing in the answer has a date. When the parent asks "where is each fact from,
+and when was it published?", the entry rule comes from a travel blog post written three years ago. The
+Veldoria foreign ministry page, updated this year, now requires an online travel authorisation before
+departure and a passport valid six months beyond arrival. The insurance figure came from a comparison
+site with an old version of the policy wording.
+
+### The fix: ask for dates on every fact
+
+```
+Today is <today's date>. We travel on <travel date>.
+For each fact below, give: the fact, the source, the URL, the
+publication or "last updated" date shown on the page, and whether the
+source is the official body (government or the insurer itself) or a
+third party.
+Facts:
+  F1. Visa or travel authorisation rules for our citizenship
+  F2. Passport validity rule
+  F3. Cancellation cover limit on the insurer's standard plan
+  F4. Whether illness of a family member is covered
+Rules:
+  - Prefer the official page. If you only found a third-party page, say
+    "official page not found".
+  - If no date is shown, write "no date".
+  - Flag anything older than 12 months as STALE.
+  - Flag any rule that the official page says will change before our
+    travel date as CHANGING.
+```
+
+**Sample output (shortened):**
+
+| Fact | Value | Source | Date | Official? | Flag |
+|---|---|---|---|---|---|
+| F1 | Online travel authorisation required | Veldoria foreign ministry | Updated this year | Yes | CHANGING (fee rises next month) |
+| F2 | Valid 6 months beyond arrival | Veldoria foreign ministry | Updated this year | Yes | |
+| F3 | Up to 3,000 per person | Insurer's policy wording PDF | Version dated last quarter | Yes | |
+| F4 | Covered if a doctor certifies it | Insurer's policy wording PDF | Same | Yes | |
+| (old) F1 | No visa needed | Travel blog | 3 years old | No | STALE |
+
+### The human check
+
+The parent opens both official pages. One child's passport expires five months after arrival, which
+fails F2. Without the dated check, they would have learned this at the airport.
+
+### Outcome
+
+- Passport renewal booked the same week; travel authorisation applied for before the fee change.
+- Insurance chosen from the current policy wording (per person, not per trip) and the PDF saved with
+  its version date.
+- A calendar reminder set for two weeks before departure: "re-check F1 and F2 on the official page".
+
+**What this shows:** for rules and prices, the date is part of the fact. A stale answer can be
+fluent, specific and wrong.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |

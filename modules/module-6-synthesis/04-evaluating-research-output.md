@@ -193,36 +193,73 @@ check what you pasted.
 
 ## 🛠️ Worked Example 1 (technical): Scoring a one-shot AI report
 
-**Scenario:** A developer asked an AI with web search: "Research whether we should switch our end-to-end
-tests from tool X to tool Y and write a report." The AI produced a 2-page report in one go. No scoped
-question, no evidence log. It has 6 links at the end.
+**Scenario:** A developer on the web team of a fictional retailer, "Contoso Retail", asked an AI with web
+search: "Research whether we should switch our end-to-end tests from our current browser automation
+tool to a newer one, and write a report." The team has 400 UI tests, runs them in CI on every pull
+request, and the suite takes 50 minutes (illustrative). The AI produced a 2-page report in one go. No
+scoped question, no evidence log, 6 links at the end. The tech lead must decide whether the report is
+good enough to take to planning.
 
 ### Step 1: Run the strict reviewer prompt
 
-You paste the report and the text of 3 of the linked pages.
+The tech lead pastes the report and the text of 3 of the linked pages:
+
+```
+You are a strict reviewer. Score this research report with the rubric
+below: Decomposition, Sources, Verification, Synthesis, Citations, 0 to 4
+each. When between two levels, pick the lower.
+For each criterion give: score | evidence (quote the report) | the one fix
+that would raise it most.
+Then check every factual claim that cites one of the 3 pasted pages:
+Verified, Overreach, Quote mismatch or Not on page.
+Apply the hard rule: Citations below 2 means "do not use for a decision".
+End with the single most important fix and the module it belongs to.
+[rubric]
+[report]
+[3 pages]
+```
 
 **Sample output:**
 
 | Criterion | Score | Evidence | Fix |
 |---|---|---|---|
-| Decomposition | 1 | Restates the question; no sub-questions, no team context | Scope: team size, browsers, CI, budget |
-| Sources | 2 | 6 links, 2 official docs, 3 blogs, 1 vendor; no dates | Build an evidence log with dates |
+| Decomposition | 1 | "Tool Y is better for modern teams"; no mention of our 400 tests, CI or browsers | Scope: suite size, browsers, CI time, migration effort |
+| Sources | 2 | 6 links: 2 official docs, 3 blogs, 1 vendor page; no dates | Build an evidence log with dates |
 | Verification | 0 | No credibility, cross-checks or dates shown | Run Module 5 on the key claims |
 | Synthesis | 2 | Recommends Y in the last paragraph; mostly feature lists | Bottom line first, labels |
-| Citations | 1 | 3 checked: 1 Verified, 1 Overreach, 1 Quote mismatch (speed figure not on page) | Four-step check on all |
+| Citations | 1 | 3 checked: 1 Verified, 1 Overreach, 1 Quote mismatch (the "3x faster" figure is not on the page) | Four-step check on all |
 
-Total: 6 / 20. Hard rule: Citations 1, blocked.
-Top fix: decomposition (Module 2). Without team context, the comparison cannot be judged.
+```
+Total: 6 / 20. Hard rule: Citations 1, do not use for a decision.
+Top fix: Decomposition (Module 2). Without our suite size and CI time,
+"faster" and "easier" cannot be judged.
+```
 
 ### Step 2: Agree or disagree
 
-You check the "Quote mismatch" yourself: the speed figure is indeed not on the linked page. You agree
-with the scores.
+Do not accept the reviewer's scores blindly. The tech lead checks the two failed citations:
+
+```
+For the claim "Tool Y runs tests 3x faster", show me the exact sentence on
+page 2 that you compared it to. For the Overreach, quote the report line
+and the page line side by side.
+```
+
+```
+Quote mismatch: page 2 says "parallel runs finished in about a third of
+the time in our sample project". It is one sample project, not a general
+3x. Overreach: the report says "Tool Y supports all browsers"; page 1
+lists three browser engines and says mobile browsers are experimental.
+```
+
+He opens page 2 himself and confirms. He agrees with the scores.
 
 ### Step 3: Re-run the chain, then re-score
 
-The developer scopes the question, decomposes it, builds an evidence log from the same and new sources,
-verifies it and writes a decision memo. Re-score:
+The developer scopes the question ("for our 400 tests and 50-minute CI, would switching cut CI time by
+at least 30% within one quarter's effort?"), decomposes it, builds an evidence log, runs a one-day
+trial on 20 tests, verifies the claims and writes a decision memo. The tech lead re-runs the same
+reviewer prompt:
 
 | Criterion | Before | After |
 |---|---|---|
@@ -234,7 +271,7 @@ verifies it and writes a decision memo. Re-score:
 | **Total** | **6** | **17** |
 
 **What you learned:** the one-shot report read well and scored 6. Most of the gain came from steps
-before the writing. The rubric showed where to go back to.
+before the writing, plus one small trial on the team's own tests. The rubric showed where to go back.
 
 ---
 
@@ -288,6 +325,89 @@ Score my research with the attached rubric, as a strict reviewer.
 For any criterion below 3, name the module and lesson of the course that
 covers the fix.
 ```
+
+---
+
+## 🌍 Real-World Scenario
+
+**Role:** a freelance designer choosing a personal health insurance plan for the coming year.
+
+**Context:** The designer has three plans from fictional insurers (Contoso Health, Litware Care and
+Proseware Mutual) and asked an AI to research "which plan is best for me". The AI returned a
+confident, one-page report. Before acting on it, the designer scores it with the rubric. Plan names and
+amounts are fictional and illustrative.
+
+### The first output
+
+The report says: "Litware Care Silver is best. It has the lowest premium, covers physiotherapy and has
+a 98% claim approval rate." It ends with four links.
+
+### Scoring it
+
+```
+You are a strict reviewer. Score this research report with the rubric
+below (Decomposition, Sources, Verification, Synthesis, Citations, 0-4
+each). For each criterion give: score, evidence from the report, and the
+one fix that would raise it most. Apply the hard rule: if Citations is
+below 2, the report must not be used for a decision.
+I have also pasted the text of the 4 linked pages. Check every factual
+claim in the report against them and list any claim not found.
+[rubric]
+[report]
+[4 pages]
+```
+
+**Sample output (shortened):**
+
+| Criterion | Score | Evidence | Fix |
+|---|---|---|---|
+| Decomposition | 1 | "Best" undefined; no use of my situation (physio twice a month, one regular prescription) | Scope by my expected yearly use |
+| Sources | 2 | 2 insurer pages, 1 comparison site, 1 forum | Add each plan's full policy wording |
+| Verification | 1 | "98% approval" not cross-checked | Find the source of that figure |
+| Synthesis | 1 | Compares premiums only | Total yearly cost: premium plus out-of-pocket |
+| Citations | 1 | "98%" not on any linked page; physio cover is on the page but limited to 6 sessions | Fix both claims |
+
+Total: 6 / 20. Hard rule: Citations 1, do not use.
+
+**What went wrong:** the lowest premium hid the real cost. The approval rate had no source at all.
+
+### Re-running the chain
+
+The designer scopes the question ("lowest total yearly cost for my expected use, with physiotherapy
+twice a month"), pastes the three policy wordings and asks:
+
+```
+For each plan, calculate my expected yearly cost: premium + deductible
+used + co-pays for 24 physiotherapy sessions + 12 prescription fills.
+Quote the policy line for every number. Where a limit applies (for
+example a session cap), show what I pay after the cap.
+```
+
+| Plan | Premium | Physio after limits | Other costs | Total (illustrative) |
+|---|---|---|---|---|
+| Contoso Health | 2,400 | 24 x 15 = 360 | 240 | 3,000 |
+| Litware Care | 1,900 | 6 covered, 18 x 60 = 1,080 | 300 | 3,280 |
+| Proseware Mutual | 2,700 | 24 x 10 = 240 | 120 | 3,060 |
+
+### Re-scoring
+
+| Criterion | Before | After |
+|---|---|---|
+| Decomposition | 1 | 4 |
+| Sources | 2 | 4 |
+| Verification | 1 | 3 |
+| Synthesis | 1 | 3 |
+| Citations | 1 | 4 |
+| **Total** | **6** | **18** |
+
+### Outcome
+
+The designer picks Contoso Health, not the cheapest premium. The difference to Proseware is small, so
+the memo notes: "re-check if physio drops below monthly". The 98% figure was dropped; it could not be
+traced.
+
+**What this shows:** a fluent report can score 6 out of 20. Scoring before acting caught a
+missing scope and an untraceable number that would have cost money.
 
 ---
 

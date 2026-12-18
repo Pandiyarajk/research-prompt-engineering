@@ -311,6 +311,96 @@ That last line is useful: it often points to one more search that resolves the d
 
 ---
 
+## 🌍 Real-World Scenario
+
+**Role:** a market analyst at a fictional company, "Northwind Logistics", preparing one slide for a
+board pack.
+
+**Context:** The sales director wants a single line: "The market for cold-chain delivery in our region
+is worth X." An AI gave a figure in a previous chat. The analyst must cross-check it before it goes on
+a slide that executives will quote for a year. All figures below are illustrative.
+
+### The first try
+
+```
+What is the size of the cold-chain delivery market in our region? Give one number.
+```
+
+**Sample output:**
+
+```
+The regional cold-chain delivery market is worth about 4.8 billion
+(currency units) and is growing 12% a year, according to industry reports.
+```
+
+**What went wrong:** "industry reports" is not a source. When the analyst asks for the report name, the
+AI names a report that exists, but the figure in its free summary is 3.1 billion, for a different year,
+and it covers the whole country, not the region. The 4.8 came from a second report that includes
+pharmaceutical warehousing. Two definitions were mixed into one confident number.
+
+### The fix: cross-check with definitions side by side
+
+She collects three sources herself (two research firm summaries and one trade association page) and
+pastes the relevant paragraphs.
+
+```
+I need to cross-check one claim: "the regional cold-chain delivery market
+is worth X".
+For each source below, extract into a table:
+  figure | currency | year the figure is for | publication date |
+  geography | what is included (definition) | method if stated | quote
+Then say:
+  1. Do the figures measure the same thing? List each difference in
+     definition, year or geography.
+  2. Classify each disagreement as: different definition, different
+     date, different method, or genuine conflict.
+  3. Which figures, if any, can be compared directly?
+Do not convert currencies or adjust years yourself. Do not average.
+```
+
+**Sample output (shortened):**
+
+| Src | Figure | Year for | Geography | Includes | Method |
+|---|---|---|---|---|---|
+| A | 3.1 bn | 2024 | National | Transport only | Survey of carriers |
+| B | 4.8 bn | 2025 | National | Transport plus storage | Not stated |
+| C | 0.9 bn | 2025 | Our region | Transport only | Member revenue totals |
+
+```
+1. A and B differ in definition (B adds storage) and year. A and B are
+   national; C is regional.
+2. A vs B: different definition and different date. A or B vs C:
+   different geography. No genuine conflict found.
+3. Only C matches the scoped question (region, transport only). It is a
+   single source and is based on association members only, so it may
+   undercount non-members.
+```
+
+### One more check
+
+```
+Source C says it covers "member companies". Does the page state what share
+of the regional market its members represent? Quote it, or say "not stated".
+```
+
+```
+"Our members account for roughly two thirds of regional refrigerated
+freight capacity."
+```
+
+### Outcome
+
+- The slide now reads: "About 0.9 bn in 2025 (trade association, members only, about two thirds of
+  capacity). The full regional market is likely larger. Confidence: Medium."
+- The 4.8 bn figure is kept in the evidence log, labelled "national, includes storage", so nobody
+  re-imports it later.
+- The board question "why is this lower than the number I saw?" now has a one-line answer.
+
+**What this shows:** most "contradictions" in market figures are different definitions, years or
+geographies. A cross-check prompt that forces those columns finds them in minutes.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |

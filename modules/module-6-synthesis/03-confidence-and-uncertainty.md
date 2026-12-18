@@ -266,6 +266,93 @@ times; lowered from High because the conclusion goes beyond the findings].
 
 ---
 
+## 🌍 Real-World Scenario
+
+**Role:** an engineering manager at a fictional logistics company, "Lucerne Freight", writing a
+build-vs-buy memo for a status page that tells customers about outages.
+
+**Context:** The director wants a recommendation by Thursday: build an in-house status page, or buy a
+hosted service. The manager has vendor pricing pages, the team's own estimate, and two articles from
+other companies. Vendor names and numbers are fictional and illustrative.
+
+### The first try
+
+```
+Write a memo recommending whether we should build or buy a status page.
+```
+
+**Sample output (shortened):**
+
+```
+We recommend buying. A hosted service costs 3,600 per year, while building
+in-house would take 3 engineer-months and cost far more. Hosted services
+offer 99.99% uptime and are trusted by thousands of companies.
+```
+
+**What went wrong:** every sentence sounds equally certain. The 3,600 is a published price (solid). The
+3 engineer-months is the AI's guess; the team's estimate was 4 to 8 weeks. "99.99% uptime" is from a
+vendor's marketing page. The director cannot see which parts are safe to rely on.
+
+### The fix: label confidence per finding, with reasons
+
+```
+Here is my evidence log (pasted) with credibility ratings.
+Write the memo in this structure:
+  1. Recommendation in one sentence, with an overall confidence label.
+  2. Key findings: each with High / Medium / Low confidence and a reason
+     based on the evidence (number and type of sources, primary or not,
+     date, agreement).
+  3. What we do not know, and how much it matters to the decision.
+  4. What would change the recommendation.
+Rules:
+  - Do not add numbers that are not in the log.
+  - A vendor's claim about itself is Low unless an independent source
+    agrees.
+  - Use "we estimate" for our team's numbers, "the vendor states" for
+    vendor claims.
+```
+
+**Sample output (shortened):**
+
+```
+Recommendation: buy the hosted service for 12 months, then review.
+Overall confidence: Medium.
+
+Findings:
+- Subscription cost is 3,600 per year for our tier. High: published
+  price page, accessed this week.
+- We estimate building takes 4 to 8 weeks of one engineer, plus about
+  2 days a month of upkeep. Medium: our own estimate; no similar project
+  done here before.
+- The vendor states 99.99% uptime. Low: vendor claim only; no
+  independent record found.
+- Both articles report that self-hosted status pages failed during the
+  same outage they were meant to report. Medium: two independent
+  accounts, but different companies and setups.
+
+Unknowns: whether our customers need custom branding the hosted tier
+lacks. High impact; ask the customer support lead.
+
+Would change it: if branding is required and only the top tier offers
+it (cost triples), building becomes competitive.
+```
+
+### The check
+
+The manager asks the support lead about branding. Answer: logo and colours only, which the basic tier
+includes. One unknown is closed, so the manager updates the memo's overall confidence to Medium-High
+with that reason added.
+
+### Outcome
+
+The director approves a 12-month subscription with a review date. In the review meeting, nobody argues
+about the uptime figure because the memo already called it a vendor claim.
+
+**What this shows:** confidence labels let a reader see which numbers carry the decision. The
+recommendation did not change, but it became defensible.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |
