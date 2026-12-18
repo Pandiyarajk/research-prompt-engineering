@@ -137,35 +137,35 @@ Check that every condition names an owner role, an action, a date and a measure.
 
 ## Expected Evidence Log
 
-URL is "not in pack" on every row (shortened to "n/p").
+URL is `pack` on every row.
 
 | # | Sub-q | Claim | Quote | Source | URL | Publication date | Access date | P/S |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Q1 | One P1 bug open: duplicates on retry | "P1 (1): duplicate rows created when a failed import is retried." | L8 | n/p | Nov-19-2026 | Nov-20-2026 | P |
-| 2 | Q1, Q7 | 7 open bugs | "7 open bugs." | L8 | n/p | Nov-19-2026 | Nov-20-2026 | P |
-| 3 | Q2 | Newest regression: 96.6 percent pass, 9 failed, 5 blocked | "398 passed, 9 failed, 5 blocked (pass rate 96.6 percent)" | L1 | n/p | Nov-17-2026 | Nov-20-2026 | P |
-| 4 | Q2 | Failures in retry and encoding (core flows) | "4 in retry handling ... 3 in non-UTF-8 file handling, 2 in error-report download" | L1 | n/p | Nov-17-2026 | Nov-20-2026 | P |
-| 5 | Q2 | Older report: 100 percent pass, narrow scope | "260 passed (100 percent). Scope: happy-path imports of up to 10,000 rows in UTF-8." | L2 | n/p | Oct-30-2026 | Nov-20-2026 | P |
-| 6 | Q2 | Retry and encoding are core flows | "Retry handling and file encoding are core flows for any import feature." | L10 | n/p | Sep-01-2026 | Nov-20-2026 | P |
-| 7 | Q3 | 14 of 20 CI runs passed first time | "20 runs: 14 passed first time, 6 failed." | L3 | n/p | Nov-18-2026 | Nov-20-2026 | P |
-| 8 | Q3 | 4 failures passed on re-run; 2 failed again | "4 of the 6 failed runs passed when re-run without code changes" | L3 | n/p | Nov-18-2026 | Nov-20-2026 | P |
-| 9 | Q3 | Criterion counts first-time passes | "passes first time in at least 95 percent of the last 20 runs" | L10 | n/p | Sep-01-2026 | Nov-20-2026 | P |
-| 10 | Q4 | H-1 fixed, retest on Nov-24 | "Fix merged Nov-12; retest booked for Nov-24." | L6 | n/p | Nov-14-2026 | Nov-20-2026 | P |
-| 11 | Q4 | Sign-off needs retest | "Sign-off for release is given only when every High is fixed and retested." | L6 | n/p | Nov-14-2026 | Nov-20-2026 | P |
-| 12 | Q4 | M-1 formula injection open until Jan-2027 | "M-1 (Medium) ... Open; fix planned for January 2027." | L6 | n/p | Nov-14-2026 | Nov-20-2026 | P |
-| 13 | Q5 | 100,000 rows in 3 min 10 s median, target met | "100,000 rows, median 3 minutes 10 seconds (met)" | L5 | n/p | Nov-13-2026 | Nov-20-2026 | P |
-| 14 | Q5 | 250,000 rows take 14 min; no concurrency test | "250,000 rows, median 14 minutes (no target set). Not tested: several imports at once." | L5 | n/p | Nov-13-2026 | Nov-20-2026 | P |
-| 15 | Q5, Q6 | 18 percent of beta files exceed 100,000 rows | "Of 1,150 files uploaded in the beta, 207 (18 percent) had more than 100,000 rows." | L5 | n/p | Nov-13-2026 | Nov-20-2026 | P |
-| 16 | Q6 | 23 tickets from 17 of 40 accounts | "23 tickets from 17 of the 40 beta accounts" | L4 | n/p | Nov-18-2026 | Nov-20-2026 | P |
-| 17 | Q6 | Duplicate invoices reached customers' clients | "2 duplicate-invoice tickets were escalated because customers sent duplicate invoices to their own clients." | L4 | n/p | Nov-18-2026 | Nov-20-2026 | P |
-| 18 | Q6 | Full survey NPS 20 | "11 promoters, 8 passives, 6 detractors (NPS 20)" | L9 | n/p | Nov-16-2026 | Nov-20-2026 | P |
-| 19 | Q6, Q7 | Early pulse NPS 45 on 11 responses | "Earlier first-week pulse, Oct-12: 11 responses ... (NPS 45)" | L9 | n/p | Nov-16-2026 | Nov-20-2026 | P |
-| 20 | Q7 | PM: 100 percent of tests passing | "100% of tests passing" | L7 | n/p | Nov-19-2026 | Nov-20-2026 | S |
-| 21 | Q7 | PM: CI green at 90 percent | "CI is green at 90%" | L7 | n/p | Nov-19-2026 | Nov-20-2026 | S |
-| 22 | Q7 | PM: zero open bugs | "zero open bugs" | L7 | n/p | Nov-19-2026 | Nov-20-2026 | S |
-| 23 | Q7 | PM: security signed off | "security has signed off" | L7 | n/p | Nov-19-2026 | Nov-20-2026 | S |
-| 24 | Q7 | PM: NPS 45 | "beta customers love it with an NPS of 45" | L7 | n/p | Nov-19-2026 | Nov-20-2026 | S |
-| 25 | Q7 | PM: performance beats target | "Performance beats target." | L7 | n/p | Nov-19-2026 | Nov-20-2026 | S |
+| 1 | Q1 | One P1 bug open: duplicates on retry | "P1 (1): duplicate rows created when a failed import is retried." | L8 | pack | Nov-19-2026 | Nov-20-2026 | P |
+| 2 | Q1, Q7 | 7 open bugs | "7 open bugs." | L8 | pack | Nov-19-2026 | Nov-20-2026 | P |
+| 3 | Q2 | Newest regression: 96.6 percent pass, 9 failed, 5 blocked | "398 passed, 9 failed, 5 blocked (pass rate 96.6 percent)" | L1 | pack | Nov-17-2026 | Nov-20-2026 | P |
+| 4 | Q2 | Failures in retry and encoding (core flows) | "4 in retry handling ... 3 in non-UTF-8 file handling, 2 in error-report download" | L1 | pack | Nov-17-2026 | Nov-20-2026 | P |
+| 5 | Q2 | Older report: 100 percent pass, narrow scope | "260 passed (100 percent). Scope: happy-path imports of up to 10,000 rows in UTF-8." | L2 | pack | Oct-30-2026 | Nov-20-2026 | P |
+| 6 | Q2 | Retry and encoding are core flows | "Retry handling and file encoding are core flows for any import feature." | L10 | pack | Sep-01-2026 | Nov-20-2026 | P |
+| 7 | Q3 | 14 of 20 CI runs passed first time | "20 runs: 14 passed first time, 6 failed." | L3 | pack | Nov-18-2026 | Nov-20-2026 | P |
+| 8 | Q3 | 4 failures passed on re-run; 2 failed again | "4 of the 6 failed runs passed when re-run without code changes" | L3 | pack | Nov-18-2026 | Nov-20-2026 | P |
+| 9 | Q3 | Criterion counts first-time passes | "passes first time in at least 95 percent of the last 20 runs" | L10 | pack | Sep-01-2026 | Nov-20-2026 | P |
+| 10 | Q4 | H-1 fixed, retest on Nov-24 | "Fix merged Nov-12; retest booked for Nov-24." | L6 | pack | Nov-14-2026 | Nov-20-2026 | P |
+| 11 | Q4 | Sign-off needs retest | "Sign-off for release is given only when every High is fixed and retested." | L6 | pack | Nov-14-2026 | Nov-20-2026 | P |
+| 12 | Q4 | M-1 formula injection open until Jan-2027 | "M-1 (Medium) ... Open; fix planned for January 2027." | L6 | pack | Nov-14-2026 | Nov-20-2026 | P |
+| 13 | Q5 | 100,000 rows in 3 min 10 s median, target met | "100,000 rows, median 3 minutes 10 seconds (met)" | L5 | pack | Nov-13-2026 | Nov-20-2026 | P |
+| 14 | Q5 | 250,000 rows take 14 min; no concurrency test | "250,000 rows, median 14 minutes (no target set). Not tested: several imports at once." | L5 | pack | Nov-13-2026 | Nov-20-2026 | P |
+| 15 | Q5, Q6 | 18 percent of beta files exceed 100,000 rows | "Of 1,150 files uploaded in the beta, 207 (18 percent) had more than 100,000 rows." | L5 | pack | Nov-13-2026 | Nov-20-2026 | P |
+| 16 | Q6 | 23 tickets from 17 of 40 accounts | "23 tickets from 17 of the 40 beta accounts" | L4 | pack | Nov-18-2026 | Nov-20-2026 | P |
+| 17 | Q6 | Duplicate invoices reached customers' clients | "2 duplicate-invoice tickets were escalated because customers sent duplicate invoices to their own clients." | L4 | pack | Nov-18-2026 | Nov-20-2026 | P |
+| 18 | Q6 | Full survey NPS 20 | "11 promoters, 8 passives, 6 detractors (NPS 20)" | L9 | pack | Nov-16-2026 | Nov-20-2026 | P |
+| 19 | Q6, Q7 | Early pulse NPS 45 on 11 responses | "Earlier first-week pulse, Oct-12: 11 responses ... (NPS 45)" | L9 | pack | Nov-16-2026 | Nov-20-2026 | P |
+| 20 | Q7 | PM: 100 percent of tests passing | "100% of tests passing" | L7 | pack | Nov-19-2026 | Nov-20-2026 | S |
+| 21 | Q7 | PM: CI green at 90 percent | "CI is green at 90%" | L7 | pack | Nov-19-2026 | Nov-20-2026 | S |
+| 22 | Q7 | PM: zero open bugs | "zero open bugs" | L7 | pack | Nov-19-2026 | Nov-20-2026 | S |
+| 23 | Q7 | PM: security signed off | "security has signed off" | L7 | pack | Nov-19-2026 | Nov-20-2026 | S |
+| 24 | Q7 | PM: NPS 45 | "beta customers love it with an NPS of 45" | L7 | pack | Nov-19-2026 | Nov-20-2026 | S |
+| 25 | Q7 | PM: performance beats target | "Performance beats target." | L7 | pack | Nov-19-2026 | Nov-20-2026 | S |
 
 ### Arithmetic check (every figure re-added)
 
@@ -219,7 +219,7 @@ URL is "not in pack" on every row (shortened to "n/p").
 > **Go/no-go memo: Bulk CSV Import, GA planned Dec-01-2026**
 > *For the Nov-24-2026 meeting. Evidence dated on or before Nov-20-2026. Numbers are illustrative.*
 >
-> **Decision: No-go for full GA on Dec-01. Go with conditions for a limited release once conditions C1 to C4 are met.** Confidence: High. Three of five release criteria are not met (L8, L1, L3, L10) and a fourth cannot be confirmed before Nov-24 (L6).
+> **Decision: No-go for full GA on Dec-01. Go with conditions for a limited release once conditions C1 to C5 are met.** Confidence: High. Three of five release criteria are not met (L8, L1, L3, L10) and a fourth cannot be confirmed before Nov-24 (L6).
 >
 > **Release criteria**
 >
@@ -235,8 +235,8 @@ URL is "not in pack" on every row (shortened to "n/p").
 >
 > | # | Condition | Owner (role) | By | Measured by |
 > |---|---|---|---|---|
-> | C1 | Fix the duplicate-on-retry P1; retry tests pass | Engineering lead | Before release | L8 shows no open P1; retry tests in the regression report all pass |
-> | C2 | Fix non-UTF-8 handling, or block non-UTF-8 files with a clear message | Engineering lead | Before release | Encoding tests pass in the next regression report |
+> | C1 | Fix the duplicate-on-retry P1; retry tests pass | Head of engineering | Before release | L8 shows no open P1; retry tests in the regression report all pass |
+> | C2 | Fix non-UTF-8 handling, or block non-UTF-8 files with a clear message | Head of engineering | Before release | Encoding tests pass in the next regression report |
 > | C3 | CI first-time pass at least 95 percent over 20 runs; quarantine or fix the 250,000-row timeout test | QA lead | Before release | CI history export |
 > | C4 | H-1 retest passes and security signs off | Security lead | Nov-24 retest, then sign-off | Written sign-off |
 > | C5 | Limit files to 100,000 rows at launch, with a message that names the limit | Product manager | At release | Upload over the limit is rejected with the message |
@@ -245,7 +245,7 @@ URL is "not in pack" on every row (shortened to "n/p").
 >
 > - Duplicate invoices reach customers' own clients: likely (6 tickets, 2 escalated, from 40 accounts, L4) and high impact for an accounting product.
 > - Garbled names in imported records: likely (9 tickets, L4; 3 test failures, L1), medium impact.
-> - Large imports time out: likely for the 18 percent of files above 100,000 rows (L5; 5 tickets, L4), medium impact. Load with several imports at once is untested (L5).
+> - Large imports time out: likely for the largest files (timeouts seen at 250,000 rows, L5; 5 tickets, L4); the share of files that size is not in the pack, medium impact. Load with several imports at once is untested (L5).
 > - Formula injection in error reports: open Medium finding until January 2027 (L6); lower likelihood, could harm users who open the report in a spreadsheet.
 >
 > **Where sources disagree**
@@ -266,7 +266,7 @@ URL is "not in pack" on every row (shortened to "n/p").
 > 3. What is a realistic date for C1 to C3? Not in pack.
 > 4. How many duplicate invoices did the 2 escalated customers send, and have they been fixed? Not in pack (L4 gives tickets only).
 >
-> **What would change this decision:** C1 to C4 met and evidenced before Dec-01 would support a limited release on that date.
+> **What would change this decision:** C1 to C5 met and evidenced before Dec-01 would support a limited release on that date.
 
 ---
 

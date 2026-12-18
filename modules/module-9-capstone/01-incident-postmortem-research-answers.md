@@ -244,13 +244,13 @@ promised in S9 did not happen (ask the platform team).
 | Sources | 1 | Leans on S7 and S6 (secondary) over S1, S2 and S4; outdated S8 shapes the action; S9 and S10 unused |
 | Verification | 1 | Checks a few claims but misses T1, T2 and T3; "raised to 500" contradicts S4 |
 | Synthesis | 1 | Two causes listed side by side with no mechanism; actions do not fix the real cause |
-| Citations | 2 | Most claims cite IDs, but "raised the pool to 500 (S3)" cites a source whose change field says 50, and "fixed the errors (S6)" ignores S6 14:44 |
-| **Total** | **7 / 20** | **Fail** (below 14; Verification below 2) |
+| Citations | 1 | Capped at 1: "fixed the errors at 14:36 (S6)" cites a source that only says "Errors dropping", and "raised the pool to 500 (S3)" ignores the change field that says 50 |
+| **Total** | **6 / 20** | **Fail** (below 14; Verification and Citations below 2) |
 
-**What lifts it to a pass (about 15 to 17):**
+**What lifts it to a pass (about 15 to 16):**
 
 1. Take times from S1 and S2, not S7: impact becomes about 75 minutes and 18,000 errors, with the sum shown (Verification and Sources up by 1).
 2. Check PayStream against S10: wrong region, wrong step, wrong time window. Move it to "Ruled out" (Verification up by 1, Synthesis up by 1).
-3. Log the CHG-412 description and change field as separate claims and confirm with S4 (Citations up by 1).
+3. Log the CHG-412 description and change field as separate claims and confirm with S4, and quote S6 exactly (Citations up by 2).
 4. Date-check the runbook against S9 and drop the `inventory.yaml` action; add pool and config-change alerts (Sources and Synthesis up by 1).
 5. Add a scoped question, a stop condition and confidence labels (Decomposition up by 1 to 2).

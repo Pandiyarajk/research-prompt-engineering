@@ -128,7 +128,7 @@ All sources are fictional and written for this project. Hostnames and numbers ar
 > 14:44 on-call engineer: "Errors are back."
 > 15:05 platform lead: "Checking config changes from today."
 > 15:11 platform lead: "CHG-412 set the pool to 50, not 500. Rolling back now."
-> 15:21 on-call engineer: "Error rate zero for 2 minutes."
+> 15:22 on-call engineer: "Error rate zero for 2 minutes."
 
 **S7. Lanternway public status page post. Posted Nov-27-2026 15:40. Secondary.**
 > "Between 14:30 and 15:20 UTC some customers could not add items to their cart. A third-party payment
@@ -150,7 +150,8 @@ All sources are fictional and written for this project. Hostnames and numbers ar
 
 **S11. Traffic dashboard export, Nov-27-2026. Primary.**
 > Requests per minute to inventory-service: normal Friday average 1,200. Sale peak (14:00 to 15:30)
-> 3,600, which is 3x normal. Each stock lookup holds a DB connection for about 40 ms at normal load.
+> 3,600, which is 3x normal. Each stock lookup holds a DB connection for about 40 ms at normal load; in the Oct-2026 sale load
+> test the hold time rose to about 2 to 3 seconds at peak, because of lock waits on stock rows.
 
 **S12. Alert rules for inventory-service, exported Nov-28-2026. Primary.**
 > Rule A: page on-call when 5xx rate is above 5% for 10 minutes.

@@ -91,7 +91,7 @@ Score the result with the rubric in [the evaluation areas README](../../exercise
 
 `# | Sub-q | Claim | Quote | Source | URL | Publication date | Access date | P/S`
 
-URL is "not in pack" for every row. Access date is today's date. Quotes are exact. Each figure the PM's update (L7) gives must get its own row, so it can be checked.
+URL is `pack` for every row. Access date is today's date. Quotes are exact. Each figure the PM's update (L7) gives must get its own row, so it can be checked.
 
 ```
 [Your prompt here]

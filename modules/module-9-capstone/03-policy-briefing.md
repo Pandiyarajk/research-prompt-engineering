@@ -90,7 +90,7 @@ Score the result with the rubric in [the evaluation areas README](../../exercise
 
 `# | Sub-q | Claim | Quote | Source | URL | Publication date | Access date | P/S`
 
-The pack has no URLs: the prompt must tell the AI to write "not in pack" in the URL column, never invent one. Access date is today's date. Quotes are exact.
+The pack has no URLs: the prompt must tell the AI to write `pack` in the URL column, never invent one. Access date is today's date. Quotes are exact.
 
 ```
 [Your prompt here]

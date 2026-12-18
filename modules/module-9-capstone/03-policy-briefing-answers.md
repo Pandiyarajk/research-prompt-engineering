@@ -158,34 +158,34 @@ Check this briefing [PASTE] for:
 
 ## Expected Evidence Log
 
-URL is "not in pack" and Access date is Nov-16-2026 on every row (shortened to "n/p" and "Nov-16-2026" below).
+URL is `pack` and Access date is Nov-16-2026 on every row.
 
 | # | Sub-q | Claim | Quote | Source | URL | Publication date | Access date | P/S |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Q1 | Fleet cap is 1,800, up from 900 | "a combined fleet cap of 1,800 shared e-scooters, up from 900 in June 2025" | P1 | n/p | Oct-14-2026 | Nov-16-2026 | P |
-| 2 | Q1 | Speed cap is 25 km/h citywide | "The speed cap for shared e-scooters is 25 km/h citywide." | P1 | n/p | Oct-14-2026 | Nov-16-2026 | P |
-| 3 | Q1 | Interim scheme ends Mar-31-2027 | "The scheme ends on 31 March 2027." | P1 | n/p | Oct-14-2026 | Nov-16-2026 | P |
-| 4 | Q2 | ED visits rose from 60 to 96 (60 percent) | "96 in January to June 2026, compared with 60 in January to June 2025, a rise of 60 percent" | P2 | n/p | Sep-22-2026 | Nov-16-2026 | P |
-| 5 | Q2 | P2 has no trip data | "It does not include trip numbers or distance travelled." | P2 | n/p | Sep-22-2026 | Nov-16-2026 | P |
-| 6 | Q2 | Trips rose from 410,000 to 960,000 | "January to June 2025, 410,000. January to June 2026, 960,000" | P4 | n/p | Aug-30-2026 | Nov-16-2026 | P (self-reported) |
-| 7 | Q2, Q6 | Ownership unknown in 38 of 96 visits | "shared in 41 cases and private in 17 cases; it was not recorded in 38 cases" | P2 | n/p | Sep-22-2026 | Nov-16-2026 | P |
-| 8 | Q2 | One in four pedestrian injuries (old trial) | "8 of the 32 pedestrian injuries recorded at the city hospital involved an e-scooter (one in four)" | P7 | n/p | Mar-2023 | Nov-16-2026 | P |
-| 9 | Q2 | Newspaper repeats one in four as current | "E-scooters now cause one in four pedestrian injuries in Harrowfield" | P6 | n/p | Nov-09-2026 | Nov-16-2026 | S |
-| 10 | Q1 | Newspaper says limit is 20 km/h | "Despite the current 20 km/h speed limit" | P6 | n/p | Nov-09-2026 | Nov-16-2026 | S |
-| 11 | Q2, Q3 | Operator claims its riders are safer and always parked in spots (marketing) | "Brisa riders are three times safer than car drivers." | P3 | n/p | Aug-2026 | Nov-16-2026 | S |
-| 12 | Q3 | 2,100 complaints to council in 12 months | "2,100 parking complaints made to the council's contact centre in the twelve months to September 2026" | P1 | n/p | Oct-14-2026 | Nov-16-2026 | P |
-| 13 | Q3 | 1,240 complaints to operators in Jan-Jun 2026 | "Parking complaints received directly by operators, January to June 2026: 1,240." | P4 | n/p | Aug-30-2026 | Nov-16-2026 | P (self-reported) |
-| 14 | Q3 | 46 blocked-pavement reports in Q3 2026 (advocacy group) | "46 occasions when a parked scooter blocked a pavement, ramp or crossing" | P11 | n/p | Oct-20-2026 | Nov-16-2026 | S (interested party) |
-| 15 | Q4 | Lindmere: 20 km/h centre cap plus 150 bays | "cut the shared e-scooter speed cap in its city centre from 25 km/h to 20 km/h and required parking in 150 marked bays" | P8 | n/p | Jun-2026 | Nov-16-2026 | P |
-| 16 | Q4 | Lindmere injury rate 12.0 to 9.0 per 100,000 trips | "Injuries fell from 240 to 144, which is 12.0 and 9.0 injuries per 100,000 trips." | P8 | n/p | Jun-2026 | Nov-16-2026 | P |
-| 17 | Q4 | Lindmere trips fell 20 percent | "trips fell from 2,000,000 to 1,600,000 (a 20 percent fall)" | P8 | n/p | Jun-2026 | Nov-16-2026 | P |
-| 18 | Q4 | Effects cannot be separated | "the report cannot separate the effect of each change" | P8 | n/p | Jun-2026 | Nov-16-2026 | P |
-| 19 | Q5 | Three permit options, 180,000 a year for options 1 and 2 | "annual permit fee of 60,000 each (180,000 a year)" and "90,000 each (180,000 a year)" | P9 | n/p | Oct-28-2026 | Nov-16-2026 | P |
-| 20 | Q5 | 200 bays cost about 300,000; enforcement not costed | "200 bays would cost about 300,000, one off. Officers have not yet costed enforcement." | P9 | n/p | Oct-28-2026 | Nov-16-2026 | P |
-| 21 | Q6 | About 70 percent of pavement-riding notices involve private scooters | "288 of these (about 70 percent) involved privately owned e-scooters, which council permits do not cover" | P10 | n/p | Sep-30-2026 | Nov-16-2026 | P |
-| 22 | Q7 | 54 percent want scooters to continue | "648 (54 percent) want shared e-scooters to continue, 372 (31 percent) want them stopped and 180 (15 percent) are unsure" | P5 | n/p | Jul-18-2026 | Nov-16-2026 | P |
-| 23 | Q3, Q7 | 62 percent name pavement parking as top concern | "744 respondents (62 percent) named scooters left on pavements as their top concern" | P5 | n/p | Jul-18-2026 | Nov-16-2026 | P |
-| 24 | Q7 | Survey is self-selected | "Respondents chose to take part; results may not represent all residents." | P5 | n/p | Jul-18-2026 | Nov-16-2026 | P |
+| 1 | Q1 | Fleet cap is 1,800, up from 900 | "a combined fleet cap of 1,800 shared e-scooters, up from 900 in June 2025" | P1 | pack | Oct-14-2026 | Nov-16-2026 | P |
+| 2 | Q1 | Speed cap is 25 km/h citywide | "The speed cap for shared e-scooters is 25 km/h citywide." | P1 | pack | Oct-14-2026 | Nov-16-2026 | P |
+| 3 | Q1 | Interim scheme ends Mar-31-2027 | "The scheme ends on 31 March 2027." | P1 | pack | Oct-14-2026 | Nov-16-2026 | P |
+| 4 | Q2 | ED visits rose from 60 to 96 (60 percent) | "96 in January to June 2026, compared with 60 in January to June 2025, a rise of 60 percent" | P2 | pack | Sep-22-2026 | Nov-16-2026 | P |
+| 5 | Q2 | P2 has no trip data | "It does not include trip numbers or distance travelled." | P2 | pack | Sep-22-2026 | Nov-16-2026 | P |
+| 6 | Q2 | Trips rose from 410,000 to 960,000 | "January to June 2025, 410,000. January to June 2026, 960,000" | P4 | pack | Aug-30-2026 | Nov-16-2026 | P (self-reported) |
+| 7 | Q2, Q6 | Ownership unknown in 38 of 96 visits | "shared in 41 cases and private in 17 cases; it was not recorded in 38 cases" | P2 | pack | Sep-22-2026 | Nov-16-2026 | P |
+| 8 | Q2 | One in four pedestrian injuries (old trial) | "8 of the 32 pedestrian injuries recorded at the city hospital involved an e-scooter (one in four)" | P7 | pack | Mar-2023 | Nov-16-2026 | P |
+| 9 | Q2 | Newspaper repeats one in four as current | "E-scooters now cause one in four pedestrian injuries in Harrowfield" | P6 | pack | Nov-09-2026 | Nov-16-2026 | S |
+| 10 | Q1 | Newspaper says limit is 20 km/h | "Despite the current 20 km/h speed limit" | P6 | pack | Nov-09-2026 | Nov-16-2026 | S |
+| 11 | Q2, Q3 | Operator claims its riders are safer and always parked in spots (marketing) | "Brisa riders are three times safer than car drivers." | P3 | pack | Aug-2026 | Nov-16-2026 | S |
+| 12 | Q3 | 2,100 complaints to council in 12 months | "2,100 parking complaints made to the council's contact centre in the twelve months to September 2026" | P1 | pack | Oct-14-2026 | Nov-16-2026 | P |
+| 13 | Q3 | 1,240 complaints to operators in Jan-Jun 2026 | "Parking complaints received directly by operators, January to June 2026: 1,240." | P4 | pack | Aug-30-2026 | Nov-16-2026 | P (self-reported) |
+| 14 | Q3 | 46 blocked-pavement reports in Q3 2026 (advocacy group) | "46 occasions when a parked scooter blocked a pavement, ramp or crossing" | P11 | pack | Oct-20-2026 | Nov-16-2026 | S (interested party) |
+| 15 | Q4 | Lindmere: 20 km/h centre cap plus 150 bays | "cut the shared e-scooter speed cap in its city centre from 25 km/h to 20 km/h and required parking in 150 marked bays" | P8 | pack | Jun-2026 | Nov-16-2026 | P |
+| 16 | Q4 | Lindmere injury rate 12.0 to 9.0 per 100,000 trips | "Injuries fell from 240 to 144, which is 12.0 and 9.0 injuries per 100,000 trips." | P8 | pack | Jun-2026 | Nov-16-2026 | P |
+| 17 | Q4 | Lindmere trips fell 20 percent | "trips fell from 2,000,000 to 1,600,000 (a 20 percent fall)" | P8 | pack | Jun-2026 | Nov-16-2026 | P |
+| 18 | Q4 | Effects cannot be separated | "the report cannot separate the effect of each change" | P8 | pack | Jun-2026 | Nov-16-2026 | P |
+| 19 | Q5 | Three permit options, 180,000 a year for options 1 and 2 | "annual permit fee of 60,000 each (180,000 a year)" and "90,000 each (180,000 a year)" | P9 | pack | Oct-28-2026 | Nov-16-2026 | P |
+| 20 | Q5 | 200 bays cost about 300,000; enforcement not costed | "200 bays would cost about 300,000, one off. Officers have not yet costed enforcement." | P9 | pack | Oct-28-2026 | Nov-16-2026 | P |
+| 21 | Q6 | About 70 percent of pavement-riding notices involve private scooters | "288 of these (about 70 percent) involved privately owned e-scooters, which council permits do not cover" | P10 | pack | Sep-30-2026 | Nov-16-2026 | P |
+| 22 | Q7 | 54 percent want scooters to continue | "648 (54 percent) want shared e-scooters to continue, 372 (31 percent) want them stopped and 180 (15 percent) are unsure" | P5 | pack | Jul-18-2026 | Nov-16-2026 | P |
+| 23 | Q3, Q7 | 62 percent name pavement parking as top concern | "744 respondents (62 percent) named scooters left on pavements as their top concern" | P5 | pack | Jul-18-2026 | Nov-16-2026 | P |
+| 24 | Q7 | Survey is self-selected | "Respondents chose to take part; results may not represent all residents." | P5 | pack | Jul-18-2026 | Nov-16-2026 | P |
 
 ### Arithmetic check (every figure re-added)
 
@@ -241,7 +241,7 @@ URL is "not in pack" and Access date is Nov-16-2026 on every row (shortened to "
 > **Key findings**
 >
 > 1. *Injury totals rose, the rate per trip fell.* Emergency visits rose from 60 to 96 (P2). Per 100,000 trips that is 14.6 falling to 10.0 (our sum, P2 and P4). **Confidence: Medium.** The trip figures are self-reported (P4) and the injury count includes some private scooters (P2), so the true rate for shared scooters is likely lower than 10.0 but is not known.
-> 2. *Pavement parking is the most reported problem.* 2,100 complaints reached the council in 12 months (P1); operators received 1,240 in six months (P4); 62 percent of survey respondents named it first (P5); disabled residents report blocked crossings and streets they avoid (P11). **Confidence: High** that it is a real and widespread problem (four independent sources); **Low** on its exact size (counts overlap and the survey is self-selected).
+> 2. *Pavement parking is the most reported problem.* 2,100 complaints reached the council in 12 months (P1); operators received 1,240 in six months (P4); 62 percent of survey respondents named it first (P5); disabled residents report blocked crossings and streets they avoid (P11). **Confidence: Medium-High** that it is a real and widespread problem (four separate channels agree, though the survey is self-selected and P11 is an advocacy group); **Low** on its exact size (counts overlap and the survey is self-selected).
 > 3. *Private scooters sit outside the scheme.* About 70 percent of pavement-riding penalties involved private scooters (P10). **Confidence: High** for the police count; it covers riding, not parking.
 > 4. *A nearby city tried slower speed plus bays.* Lindmere saw its rate fall from 12.0 to 9.0 per 100,000 trips and complaints fall 40 percent, while trips fell 20 percent (P8). New cycle lanes opened at the same time, so the effect of each change is unknown (P8). **Confidence: Medium** for the package, **Low** for any one measure.
 > 5. *One widely repeated figure is out of date.* "One in four pedestrian injuries" (P6) comes from a three-month 2023 trial at one hospital (P7). It should not be used as a current figure. The current speed cap is 25 km/h (P1), not 20 km/h as reported (P6).
