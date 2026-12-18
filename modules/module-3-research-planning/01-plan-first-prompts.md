@@ -145,8 +145,9 @@ Keep it to at most 7 sub-questions.
 ## 🛠️ Worked Example 1 (technical): Choosing a Test Runner for a New Service
 
 **Situation.** A developer at a fictional company, Northwind Logistics, is starting a new
-backend service in a popular general-purpose language. They need to pick a unit test runner and
-want evidence, not opinion.
+backend service in Python, a shipment-tracking API. They need to pick a unit test runner and
+want evidence, not opinion. The two obvious candidates are pytest and the built-in unittest
+module, but the plan should confirm that, not assume it.
 
 ### Step 1: Paste the scoped question and ask for the plan
 
@@ -168,13 +169,13 @@ Answered when. Then list assumptions and exclusions.
 ### Step 2: Sample output (shortened, illustrative)
 
 ```
-| # | Sub-question                                  | Depends on | Queries                                              | Source types                              | Answered when                          |
-|---|-----------------------------------------------|------------|------------------------------------------------------|-------------------------------------------|----------------------------------------|
-| 1 | Which runners are actively maintained?        | -          | "<language> test runner", "<runner> release notes"   | Primary: project repos, release pages     | List of candidates with last release   |
-| 2 | How does each run tests in parallel?          | 1          | "<runner> parallel execution docs"                   | Primary: official documentation           | Mechanism described for each candidate |
-| 3 | How fast is each on a suite of ~2,000 tests?  | 1          | "<runner> benchmark", "<runner> vs <runner> speed"   | Primary: our own trial; secondary: blogs  | Own trial numbers for top 2            |
-| 4 | How readable is failure output?               | 1          | "<runner> assertion output example"                  | Primary: docs, own trial                  | Screenshot or sample per candidate     |
-| 5 | Which CI integrations and plugins exist?      | 1          | "<runner> CI report format", "<runner> plugins"      | Primary: docs, plugin index               | Report format confirmed per candidate  |
+| # | Sub-question                                 | Depends on | Queries                                                        | Source types                                | Answered when                              |
+|---|----------------------------------------------|------------|----------------------------------------------------------------|---------------------------------------------|--------------------------------------------|
+| 1 | Which Python runners are actively maintained? | -          | "pytest release notes", "unittest documentation"              | Primary: project repos, release pages       | Candidates listed with last release date   |
+| 2 | How does each run tests in parallel?         | 1          | "pytest-xdist documentation", "unittest parallel run"          | Primary: official docs, plugin docs         | Mechanism described for each candidate     |
+| 3 | How fast is each on ~2,000 tests?            | 1          | "pytest-xdist benchmark", "pytest vs unittest run time"        | Primary: our own trial; secondary: blogs    | Own trial timings for the top 2            |
+| 4 | How readable is failure output?              | 1          | "pytest assertion rewriting", "unittest failure message"       | Primary: docs, own trial                    | One sample failure per candidate           |
+| 5 | Which CI reports and plugins exist?          | 1          | "pytest junitxml", "unittest xml report CI"                    | Primary: docs, plugin index                 | Report format confirmed per candidate      |
 
 Assumptions:
 - The service is new, so migration cost from an old runner is out of scope.
@@ -306,6 +307,94 @@ Not every question needs a plan. Skip it when:
 
 For anything that leads to a decision, a recommendation or a document other people read, plan
 first.
+
+---
+
+## 🌍 Real-World Scenario
+
+**Role:** engineering manager
+**Organisation:** Acme Clinic's patient-portal team (fictional), 9 developers and 2 testers
+
+### Context
+
+Pull requests on the team wait a long time for review. The manager's own director has asked:
+"Should we set a review time target, like first review within one working day?" The manager has
+one week to bring a recommendation to the next team retrospective. Numbers in this scenario are
+illustrative.
+
+### First try (answer-first)
+
+```
+Should my team adopt a target of first code review within one working
+day? Give me a recommendation.
+```
+
+**What went wrong.** The AI wrote four confident paragraphs: targets "improve flow", "most
+high-performing teams" use them, and the manager should "start with 24 hours". There was no
+source for "most high-performing teams". It never asked about the team's actual wait times,
+time zones or on-call duty, and it ignored the risk the manager cared about most: rushed,
+shallow reviews. The manager could not take this to a retrospective, because the first
+question from the team would be "says who?".
+
+### The fix (plan-first)
+
+```
+Do NOT recommend anything yet. Produce a research plan only.
+
+Scoped question: "For a team of 9 developers and 2 testers across two
+time zones, what are the benefits, costs and risks of a target of
+first code review within one working day, and how could we trial it
+for 4 weeks?"
+Audience: the team, at the next retrospective.
+Purpose: decide whether to run a 4-week trial.
+Boundaries: our own data plus public evidence from the last 5 years.
+
+Table: #, Sub-question, Depends on, Queries, Source types, Answered when.
+Then: assumptions about my team, sub-questions left out, and where
+public evidence is likely thin. At most 6 sub-questions.
+```
+
+Sample plan (shortened, illustrative):
+
+```
+| # | Sub-question                                      | Depends on | Source types                          | Answered when                          |
+|---|---------------------------------------------------|------------|---------------------------------------|----------------------------------------|
+| 1 | What is our current time to first review?         | -          | Primary: our repository's PR data     | Median and 90th percentile, last 3 mo  |
+| 2 | What public research links review speed to        | -          | Primary: peer-reviewed studies;       | 2+ studies summarised with method      |
+|   | delivery or quality?                              |            | secondary: industry reports           |                                        |
+| 3 | What risks of speed targets are documented?       | -          | Secondary: engineering blogs, talks   | 3+ distinct risks, each with a source  |
+| 4 | How do time zones affect a 1-day target?          | 1          | Primary: our PR data by author zone   | Wait time split by zone                |
+| 5 | What should a 4-week trial measure?               | 1, 3       | Derived from 1-4                      | 3 metrics with a baseline each         |
+
+Assumptions: reviews are done by developers only; the team uses
+pull requests for every change.
+Thin evidence: sub-question 3, mostly opinion pieces.
+```
+
+### Review and second version
+
+The manager spots two problems in a two-minute review:
+
+```
+Edits:
+1. Wrong assumption: the 2 testers also review test code. Include them
+   in sub-questions 1 and 4.
+2. Add sub-question 6: "Does review depth drop when speed rises?"
+   Primary: our data (comments per PR, reverted PRs) before and during
+   the trial. Answered when: both numbers have a baseline.
+Return the revised table only.
+```
+
+### Outcome
+
+The gathering step that followed was short, because the plan said where to look. Sub-question
+1 alone changed the conversation: the median wait was under a day, but PRs from the second time
+zone waited much longer (illustrative). The retrospective agreed a 4-week trial with three
+metrics and a depth check, instead of a blanket rule. When a developer asked "says who?", the
+manager could point to the plan row and its source for each point.
+
+**Lesson for you.** The answer-first reply was not wrong so much as unanchored. The plan made
+the team's own data a primary source, which no general answer could have done.
 
 ---
 

@@ -144,16 +144,18 @@ Do not run the queries yet.
 
 ## 🛠️ Worked Example 1 (technical): Investigating a Dependency Vulnerability
 
-**Situation.** A QA engineer sees a security scanner warning about a widely used open source
-logging library in their project. The plan's sub-question is: "Is the version we use affected,
+**Situation.** A QA engineer at Contoso Outdoor sees a nightly dependency scan turn red. The
+scanner flags `loghaven` 2.3.1, an open source logging library (fictional name), with advisory
+`NW-2026-0142` (fictional ID), severity High. The release is due Friday, and the engineering
+manager asks one question: do we block the release? The plan's sub-question is: "Is the version we use affected,
 and what is the fixed version?"
 
 ### Step 1: Ask for the query set
 
 ```
 Sub-question: "Is version 2.3.1 of the open source logging library
-<library-name> affected by the vulnerability reported by our scanner as
-<advisory-id>, and which version fixes it?"
+loghaven affected by the vulnerability reported by our scanner as
+NW-2026-0142, and which version fixes it?"
 
 Design a query set: core, synonym, narrow, counter. The narrow query
 must target primary sources: the project's own advisory or changelog and
@@ -164,20 +166,20 @@ successful result looks like. Do not run them.
 ### Step 2: Sample output (illustrative)
 
 ```
-1. Core:    <library-name> <advisory-id> affected versions
+1. Core:    loghaven NW-2026-0142 affected versions
    Success: a page listing the affected version range.
 
-2. Synonym: <library-name> security advisory fixed in
+2. Synonym: loghaven security advisory "fixed in" OR "patched versions"
    Terms used by maintainers: "security advisory", "fixed in",
    "patched versions", "affected versions".
    Success: the project's advisory page or release notes.
 
-3. Narrow:  <advisory-id> in the public vulnerability database, plus
+3. Narrow:  NW-2026-0142 in the public vulnerability database, plus
    the project changelog filtered to releases after the advisory date.
    Success: an official record with a version range and the
    changelog entry for the fix.
 
-4. Counter: <library-name> <advisory-id> false positive OR not affected
+4. Counter: loghaven NW-2026-0142 false positive OR not affected
    Success: maintainer statements or issue threads explaining when the
    scanner reports this wrongly (for example, the vulnerable module is
    not loaded by default).
@@ -211,7 +213,9 @@ between "upgrade everything tonight" and "check one setting, then plan the upgra
 
 ## 🛠️ Worked Example 2 (general): Should I Buy a Used Electric Car?
 
-**Situation.** Someone is considering a used electric car that is 5 years old. Their
+**Situation.** Priya (fictional) is looking at a 5-year-old used electric hatchback, the
+"Tailspin Volt" (fictional model), listed at a price that seems low. The seller says the battery
+is "fine". She wants evidence before she pays for an inspection. Their
 sub-question: "How much battery capacity does this model typically lose in 5 years, and how is
 that measured?"
 
@@ -219,7 +223,7 @@ that measured?"
 
 ```
 Sub-question: "How much usable battery capacity does a 5-year-old
-<model name> typically keep, and how is that measured?"
+Tailspin Volt typically keep, and how is that measured?"
 
 First list the terms that owners, testers and manufacturers use for
 battery wear. Then design a query set: core, synonym, narrow, counter.
@@ -233,11 +237,11 @@ independent test data. Do not run them yet.
 Terms: "battery degradation", "state of health (SOH)", "capacity
 retention", "usable capacity", "battery warranty threshold".
 
-1. Core:    <model name> battery after 5 years
-2. Synonym: <model name> state of health capacity retention
-3. Narrow:  <model name> battery warranty percentage capacity
+1. Core:    Tailspin Volt battery after 5 years
+2. Synonym: Tailspin Volt "state of health" capacity retention
+3. Narrow:  Tailspin Volt battery warranty percentage capacity
             (manufacturer site) AND independent fleet data, last 3 years
-4. Counter: <model name> battery replacement failure early degradation
+4. Counter: Tailspin Volt battery replacement failure early degradation
 ```
 
 ### Step 3: What the person learns from the set
@@ -279,6 +283,86 @@ Here are the titles and one-line snippets of the top results:
 Tell me why this query underperformed for sub-question <n>, and propose
 one revised query that changes only one thing. Say what you changed.
 ```
+
+---
+
+## 🌍 Real-World Scenario
+
+**Role:** small business owner
+**Organisation:** Northwind Bakery (fictional), one shop, about 400 card payments a week
+(illustrative)
+
+### Context
+
+The owner's card payment provider sent a letter saying fees change next quarter. She wants to
+know whether to switch providers. Her plan has a sub-question: "What would I pay per month with
+each of three providers, for my volume and average sale?" Her average sale is small, about
+6 (illustrative, any currency), which matters because some fees are fixed per transaction.
+
+### First try
+
+```
+best card machine for small bakery cheap fees
+```
+
+**What went wrong.** Every result on the first page was a "best card readers" list. Most were
+written by comparison sites paid per sign-up, several were two years old, and all of them
+quoted a headline percentage. None mentioned the fixed fee per transaction, monthly terminal
+rent, or contract length. The word "best" pulled in rankings, and "cheap" matched marketing copy.
+
+### The fix: a query set
+
+```
+Sub-question: "For about 1,600 card payments a month with an average
+sale of 6, what is the total monthly cost with each of these three
+providers: Provider A, Provider B, Provider C?"
+
+1. List the terms providers use in their pricing pages and contracts
+   for each part of the cost.
+2. Design a query set per provider: core, synonym, narrow, counter.
+   Narrow must target the provider's own pricing page and its terms
+   and conditions document.
+3. For each query, say what a successful result looks like.
+Do not run them.
+```
+
+Sample output for one provider (illustrative):
+
+```
+Terms: "transaction fee", "per-transaction charge", "fixed fee",
+"interchange", "monthly terminal rental", "minimum monthly charge",
+"contract term", "early termination fee".
+
+1. Core:    Provider A card reader fees small business
+   Success: the provider's pricing page.
+2. Synonym: Provider A "per transaction" "fixed fee" "monthly rental"
+   Success: a pricing table with every component listed.
+3. Narrow:  Provider A "terms and conditions" "minimum monthly charge"
+            OR "early termination", restricted to the provider's domain
+   Success: the contract text, with the section number.
+4. Counter: Provider A hidden fees OR "minimum charge" complaints
+   Success: complaints that name a specific charge, to check against
+   the terms (leads, not facts).
+```
+
+### Running it
+
+The narrow query found something the core query never showed: one provider had a minimum
+monthly charge, and another applied a higher rate to a certain card type. The counter query
+surfaced forum posts about a "dormancy fee". When the owner checked the terms, that fee applied
+only to accounts with no transactions for 3 months, so it did not affect her. The counter query
+did its job: it raised a lead, and the primary source settled it.
+
+### Outcome
+
+The owner built a small table: fixed fee, percentage, rental and minimum charge per provider,
+each with a link to the provider's own page. At her volume, the provider with the lowest
+headline percentage came second, because its fixed fee per transaction hit small sales hardest
+(illustrative result). She kept the query log, so next year she can rerun the same searches in
+ten minutes.
+
+**Lesson for you.** Swapping "best" and "cheap" for the words in the contract ("fixed fee",
+"minimum monthly charge") moved the results from opinion to primary sources.
 
 ---
 

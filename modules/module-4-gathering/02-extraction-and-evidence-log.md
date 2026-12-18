@@ -160,7 +160,8 @@ timeouts does the provider document?" and "What happens when a limit is exceeded
 ### Step 1: Gather (from Lesson 4.1)
 
 The search loop found three sources: the provider's API reference page, its changelog, and a
-community blog post.
+community blog post. The provider is a fictional address-validation service, "Proseware
+Address API", and the URLs below use example.com.
 
 ### Step 2: Extract
 
@@ -177,11 +178,11 @@ Sources pasted below.
 ```
 | # | Sub-q | Claim                                         | Quote                                                         | Source                          | URL     | Publication date | Access date | P/S |
 |---|-------|-----------------------------------------------|---------------------------------------------------------------|---------------------------------|---------|------------------|-------------|-----|
-| 1 | 1     | Limit is 100 requests per minute per key      | "Each API key may make up to 100 requests per minute."        | Provider API reference, Limits  | <url-1> | not stated       | <today>     | P   |
-| 2 | 2     | Over-limit calls return status 429            | "Requests above the limit receive HTTP 429 Too Many Requests."| Provider API reference, Errors  | <url-1> | not stated       | <today>     | P   |
-| 3 | 2     | Responses include a retry-after header        | "A Retry-After header indicates when to retry."               | Provider API reference, Errors  | <url-1> | not stated       | <today>     | P   |
-| 4 | 1     | Limit was raised from 60 to 100 last year     | "Increased the default rate limit from 60 to 100 requests per minute." | Provider changelog     | <url-2> | <date>           | <today>     | P   |
-| 5 | 1     | Server timeout is 30 seconds                  | "in my tests the server seemed to give up after about 30s"    | Community blog post             | <url-3> | <date>           | <today>     | S   |
+| 1 | 1     | Limit is 100 requests per minute per key      | "Each API key may make up to 100 requests per minute."        | Proseware API ref, Limits       | docs.example.com/limits | not stated       | <today>     | P   |
+| 2 | 2     | Over-limit calls return status 429            | "Requests above the limit receive HTTP 429 Too Many Requests."| Proseware API ref, Errors       | docs.example.com/errors | not stated       | <today>     | P   |
+| 3 | 2     | Responses include a retry-after header        | "A Retry-After header indicates when to retry."               | Proseware API ref, Errors       | docs.example.com/errors | not stated       | <today>     | P   |
+| 4 | 1     | Limit was raised from 60 to 100 last year     | "Increased the default rate limit from 60 to 100 requests per minute." | Proseware changelog    | docs.example.com/changelog | 2026-03-04 (illustrative)        | <today>     | P   |
+| 5 | 1     | Server timeout is 30 seconds                  | "in my tests the server seemed to give up after about 30s"    | Community blog post             | blog.example.com/proseware-limits | 2025-11-20 (illustrative)        | <today>     | S   |
 
 Could not support with a quote:
 - "The provider recommends exponential backoff." (Mentioned in the
@@ -225,11 +226,11 @@ After the table, list any headline claims that the terms contradict.
 ```
 | # | Sub-q | Claim                                    | Quote                                                       | Source                         | URL     | Publication date | Access date | P/S |
 |---|-------|------------------------------------------|-------------------------------------------------------------|--------------------------------|---------|------------------|-------------|-----|
-| 1 | 1     | Tailspin headline price is 15 per month  | "Just 15 a month"                                           | Tailspin plan page             | <url-a> | not stated       | <today>     | P   |
-| 2 | 1     | Tailspin adds a 3 per month service fee  | "A monthly network access fee of 3 applies to all plans."   | Tailspin terms, section 4.2    | <url-b> | <date>           | <today>     | P   |
-| 3 | 2     | Tailspin slows data after the allowance  | "Speeds are reduced to 1 Mbps once the allowance is used."  | Tailspin terms, section 6.1    | <url-b> | <date>           | <today>     | P   |
-| 4 | 1     | Litware price is 17 per month, all-in    | "17 a month, no extra fees."                                | Litware plan page              | <url-c> | not stated       | <today>     | P   |
-| 5 | 2     | Litware charges per extra GB             | "Additional data is charged at 2 per GB."                   | Litware terms, section 3       | <url-d> | <date>           | <today>     | P   |
+| 1 | 1     | Tailspin headline price is 15 per month  | "Just 15 a month"                                           | Tailspin plan page             | tailspin.example.com/plans | not stated       | <today>     | P   |
+| 2 | 1     | Tailspin adds a 3 per month service fee  | "A monthly network access fee of 3 applies to all plans."   | Tailspin terms, section 4.2    | tailspin.example.com/terms | <date>           | <today>     | P   |
+| 3 | 2     | Tailspin slows data after the allowance  | "Speeds are reduced to 1 Mbps once the allowance is used."  | Tailspin terms, section 6.1    | tailspin.example.com/terms | <date>           | <today>     | P   |
+| 4 | 1     | Litware price is 17 per month, all-in    | "17 a month, no extra fees."                                | Litware plan page              | litware.example.com/plans | not stated       | <today>     | P   |
+| 5 | 2     | Litware charges per extra GB             | "Additional data is charged at 2 per GB."                   | Litware terms, section 3       | litware.example.com/terms | <date>           | <today>     | P   |
 
 Headline claims contradicted by terms:
 - Tailspin "Just 15 a month": terms add a 3 monthly fee (row 2).
@@ -273,6 +274,87 @@ Spend two minutes per log:
 1. Pick three rows at random. Search the source for the quote text. Is it there, word for word?
 2. Read each claim next to its quote. Does the claim say more than the quote?
 3. Scan the dates. Any guesses? Any old sources for a fast-moving topic?
+
+---
+
+## 🌍 Real-World Scenario
+
+**Role:** personal decision (planning a move)
+**People:** a couple, Ana and Lee (fictional), moving flats across town in six weeks
+
+### Context
+
+They have quotes from two fictional removal companies, Blue Yonder Moving and Adventure Works
+Removals. The sub-questions are: "What is the full price for our move?", "What happens if the
+move is delayed or cancelled?" and "How is damage handled?" Each company sent a quote PDF and
+a link to its terms. All figures are illustrative.
+
+### First try
+
+```
+Here are two removal quotes and their terms. Which company is better
+value? Summarise.
+```
+
+**What went wrong.** The summary said Blue Yonder was "cheaper and includes insurance". Lee
+asked where "includes insurance" came from. Neither the AI nor Ana could find it. The quote said
+"goods in transit cover", and the terms limited it to a fixed amount per item unless they paid
+for extended cover. The summary also missed a charge for carrying items up more than two flights
+of stairs, which applied to their new flat. A summary blends claims together, so there was no
+way to see which sentence came from where.
+
+### The fix: an evidence log
+
+```
+Extract into an evidence log with columns:
+#, Sub-q, Claim, Quote, Source, URL, Publication date, Access date, P/S.
+
+Rules: one claim per row; exact quote of at most 2 sentences; no
+quote, no row; keep hedges ("up to", "may"); dates as shown or "not
+stated". Access date: 2026-12-18.
+Sub-questions: 1 full price, 2 delay or cancellation, 3 damage.
+After the table, list (a) statements you could not support with a
+quote and (b) differences between the quote PDF and the terms.
+
+[S1] Blue Yonder quote PDF   [S2] Blue Yonder terms (moving.example.com/terms)
+[S3] Adventure Works quote   [S4] Adventure Works terms (aw-removals.example.com/terms)
+<pasted text>
+```
+
+Sample log (shortened, illustrative):
+
+```
+| # | Sub-q | Claim                                      | Quote                                                                    | Source        | URL                            | Publication date | Access date | P/S |
+|---|-------|--------------------------------------------|--------------------------------------------------------------------------|---------------|--------------------------------|------------------|-------------|-----|
+| 1 | 1     | Blue Yonder quote is 840                   | "Total quoted price: 840"                                                | S1, p.1       | (PDF)                          | 2026-12-10       | 2026-12-18  | P   |
+| 2 | 1     | Stairs above 2nd floor cost extra          | "Carrying above the second floor is charged at 40 per floor."             | S2, clause 5.3| moving.example.com/terms       | not stated       | 2026-12-18  | P   |
+| 3 | 3     | Damage cover is capped per item            | "Liability is limited to 50 per item unless extended cover is purchased." | S2, clause 9.1| moving.example.com/terms       | not stated       | 2026-12-18  | P   |
+| 4 | 2     | Cancelling within 7 days costs half        | "Cancellation within 7 days of the move date incurs a 50% charge."        | S2, clause 11 | moving.example.com/terms       | not stated       | 2026-12-18  | P   |
+| 5 | 1     | Adventure Works quote is 910, stairs incl. | "Price includes all floors and stairs."                                   | S3, p.1       | (PDF)                          | 2026-12-12       | 2026-12-18  | P   |
+| 6 | 3     | Adventure Works covers full value          | "Goods are covered up to their declared value, to a maximum of 20,000."   | S4, clause 7  | aw-removals.example.com/terms  | 2025-06-01       | 2026-12-18  | P   |
+
+Could not support with a quote:
+- "Blue Yonder includes insurance." Only "goods in transit cover" with a
+  per-item cap (row 3).
+Quote vs terms:
+- Blue Yonder quote does not mention the stairs charge (row 2).
+```
+
+### What went wrong on the second pass, and the fix
+
+Ana checked three rows at random, as the lesson suggests. Row 6 matched the terms page, but the
+page showed a date from the previous year, so she asked the company whether those terms still
+applied to new bookings. The answer was yes, and she noted the reply as an extra row (source: a
+reply from the company, primary, dated).
+
+### Outcome
+
+With their fourth-floor flat, Blue Yonder's real price was 840 + 2 x 40 = 920, plus extended
+cover. Adventure Works at 910 was cheaper and covered more. The couple booked Adventure Works and
+kept the log, so that if anything broke, they knew clause 7 and its exact words.
+
+**Lesson for you.** "No quote, no row" turned a vague "includes insurance" into a capped
+liability you can see. The log also made the hidden stairs charge obvious.
 
 ---
 
