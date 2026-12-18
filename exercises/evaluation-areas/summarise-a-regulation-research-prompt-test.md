@@ -103,7 +103,7 @@ Score yourself with the rubric in [README.md](README.md).
 
 S1 to S3 are paraphrases of public US government material, labelled as such. S4 to S8 are fictional and written for this test.
 
-**S1. 16 CFR Part 435, section 435.2 (paraphrase of the public regulation). Rule as amended, effective Dec-2014.**
+**S1. 16 CFR Part 435, section 435.2 (paraphrase of the public regulation). Rule as amended, effective Dec-08-2014 (79 FR 55615, published Sep-17-2014).**
 > Paraphrase: A seller must not solicit an order unless it reasonably expects to ship within the time stated in the offer. If no time is stated, the seller must reasonably expect to ship within 30 days of receiving a properly completed order. If the buyer applies to the seller for new credit (or a higher credit line) to pay, and no time is stated, the limit is 50 days. The rule covers orders placed by mail, telephone, the internet or fax.
 
 **S2. 16 CFR Part 435, section 435.2 (paraphrase, continued). Same date.**

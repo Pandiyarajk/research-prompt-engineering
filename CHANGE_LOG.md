@@ -7,6 +7,8 @@
 - Thin worked examples rewritten as concrete situations; placeholders replaced.
 - New `case-studies/`: six end-to-end research chains, from a flaky test to buying a car.
 - README redesigned: chain diagram, role table, course map, roadmap.
+- CI: `check_course.py` runs on every pull request and push to main.
+- Regulation test: amendment effective date confirmed as Dec-08-2014 (79 FR 55615).
 
 ## v1.0 (Dec-18-2026)
 

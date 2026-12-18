@@ -87,7 +87,7 @@ rubric criteria [PASTE RUBRIC] with one fix each.
 
 | Sub-question | Finding | Sources | Confidence |
 |---|---|---|---|
-| Q1 Coverage | Internet orders are covered (as amended, effective Dec-2014) | S1, S8 | High |
+| Q1 Coverage | Internet orders are covered (as amended, effective Dec-08-2014) | S1, S8 | High |
 | Q2 Deadline | Ship within the stated time; if none, 30 days; 50 days if the buyer applies to the seller for new credit and no time is stated | S1 | High (primary, paraphrased) |
 | Q3 Delays | Notify before the promised date; offer consent to delay or cancel with refund; silence to a first notice with a definite new date of 30 days or less counts as consent; longer, open-ended or repeated delays need express consent | S2 | High |
 | Q4 Refunds | 7 working days for cash, check, money order and third-party credit cards; one billing cycle only when the seller is the creditor; no store credit in place of a refund | S3 | Medium-High (official guidance, not the rule text in the pack) |

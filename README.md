@@ -4,6 +4,7 @@
 
 **Stop asking AI one big question. Run a research chain you can trust.**
 
+[![Check course](https://github.com/Pandiyarajk/research-prompt-engineering/actions/workflows/check-course.yml/badge.svg)](https://github.com/Pandiyarajk/research-prompt-engineering/actions/workflows/check-course.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Level](https://img.shields.io/badge/level-beginner%20to%20advanced-orange.svg)
 ![Lessons](https://img.shields.io/badge/lessons-20-brightgreen.svg)
@@ -156,6 +157,8 @@ you open a pull request:
 ```bash
 python scripts/check_course.py   # links, dashes, private IPs, real-looking emails
 ```
+
+The same check runs on every pull request and push to `main`.
 
 ## 📄 License
 
