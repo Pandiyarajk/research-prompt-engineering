@@ -28,8 +28,11 @@ clearly fictional organisations (for example "Northwind Logistics", "Acme Clinic
 | 4 Gathering | Intermediate | M1-3 | run iterative search loops, extract into an evidence log, handle long documents within context limits |
 | 5 Verification | Intermediate | M1-4 | judge source credibility, cross-check and resolve contradictions, handle recency and dates, catch hallucinated facts and citations |
 | 6 Synthesis | Advanced | M1-5 | synthesise (not just summarise), build comparison matrices and decision memos, state confidence, score research output with the rubric |
+| 7 Chaining Patterns | Advanced | M1-6 | design handoff formats between steps, run critique and reflection loops, decide when a research agent helps (7.3 is an optional advanced track), turn templates into a reusable pipeline |
+| 8 Ethics and Responsible Research | Intermediate | M1-6 | check source diversity and bias, attribute and quote within copyright limits, disclose AI use honestly and keep a human accountable |
+| 9 Capstone Projects | Advanced | M1-8 | run the full chain on a realistic brief with a fixed source pack and score the result with the rubric |
 
-Lessons per module: M1 3, M2 3, M3 3, M4 3, M5 4, M6 4 (20 lessons). Each lesson 300-500 lines, 30-45 minutes.
+Lessons per module: M1 3, M2 3, M3 3, M4 3, M5 4, M6 4 (20 lessons in v1); v2 adds M7 4, M8 3 and M9 4 capstone projects. Each lesson 300-500 lines, 30-45 minutes.
 
 ## Glossary (use these terms exactly)
 
