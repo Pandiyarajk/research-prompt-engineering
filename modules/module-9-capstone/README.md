@@ -52,8 +52,8 @@ only have time for one, pick the one closest to the work you do every week: you 
 |---|---|---|---|---|---|
 | 1 | Incident postmortem for a fictional e-commerce outage | Technical | Blameless postmortem: timeline, root cause, contributing factors, actions, confidence labels | 2 to 3 hours | [brief and pack](01-incident-postmortem-research.md) / [answers](01-incident-postmortem-research-answers.md) |
 | 2 | Relocation decision: two fictional cities for a job move | General | Decision memo for a family: cost, schools, commute, healthcare, recommendation | 2 to 3 hours | [brief and pack](02-relocation-decision.md) / [answers](02-relocation-decision-answers.md) |
-| 3 | Policy briefing for a city council on e-scooter rules (fictional city) | General | Briefing note with options, evidence and trade-offs | 3 to 4 hours | [brief and pack](03-policy-briefing.md) |
-| 4 | Product launch readiness review for a fictional SaaS feature | Technical | Go / no-go readiness review with risks and conditions | 3 to 4 hours | [brief and pack](04-product-launch-readiness.md) |
+| 3 | Policy briefing for a city council on e-scooter rules (fictional city) | General | Briefing note with options, evidence and trade-offs | 3 to 4 hours | [brief and pack](03-policy-briefing.md) / [answers](03-policy-briefing-answers.md) |
+| 4 | Product launch readiness review for a fictional SaaS feature | Technical | Go / no-go readiness review with risks and conditions | 3 to 4 hours | [brief and pack](04-product-launch-readiness.md) / [answers](04-product-launch-readiness-answers.md) |
 
 Each project has a separate answers file. Do not open it until you have scored your own work.
 
