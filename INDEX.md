@@ -2,7 +2,7 @@
 
 ## Course
 
-- [README](README.md) | [Quick start](QUICK_START.md) | [Course summary](COURSE_SUMMARY.md) | [Course structure and glossary](course-structure.md) | [Change log](CHANGE_LOG.md)
+- [README](README.md) | [Quick start](QUICK_START.md) | [Course summary](COURSE_SUMMARY.md) | [Course structure and glossary](course-structure.md) | [Change log](CHANGE_LOG.md) | [Contributing](CONTRIBUTING.md)
 
 ## Module 1: Foundations
 

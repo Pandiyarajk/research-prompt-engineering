@@ -5,8 +5,10 @@
 - Modules 1 to 6: 20 lessons, each with a technical and a general worked example.
 - MCQs: 125 questions across six modules and a selected set of 30.
 - Four evaluation tests with fixed source packs, answer keys and a five-criterion rubric.
-- Nine prompt templates, one per step of the research chain, and 19 practice prompts.
-- Course structure with module objectives and a glossary.
+- Nine prompt templates covering the eight chain steps plus a final report, and 19 practice prompts.
+- Course structure with module objectives, a glossary and one evidence log column set used in every lesson and template.
+- `scripts/check_course.py`: link, dash, private IP and email checks. CONTRIBUTING.md with the content rules.
+- Regulation test sources checked against the FTC business guide for 16 CFR Part 435 (refund timing, delay consent, exemptions).
 
 ## Planned for v2
 

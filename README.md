@@ -32,7 +32,7 @@ Each step produces a structured handoff that the next step takes as input.
 | [5 Verification](modules/module-5-verification/README.md) | Source credibility, cross-checking, recency and dates, hallucination and citation checks | Intermediate |
 | [6 Synthesis](modules/module-6-synthesis/README.md) | Summarise vs synthesise, comparison matrices and decision memos, confidence, evaluating output | Advanced |
 
-20 lessons, about 14 hours in total.
+20 lessons, about 14 hours of study, plus about 4 hours of tests and practice.
 
 ## Practice and assessment
 
@@ -51,9 +51,18 @@ required, because the tests ship their own source packs. No code or install is n
 Prompt chaining patterns and research agents, an ethics module (bias, attribution) and a capstone module with
 four projects. See [CHANGE_LOG.md](CHANGE_LOG.md).
 
+## Checks
+
+`scripts/check_course.py` checks every Markdown file for broken relative links, em and en dashes, private IP
+addresses and real-looking email addresses. Run it before every commit:
+
+```bash
+python scripts/check_course.py
+```
+
 ## Contributing
 
-Open an issue or a pull request on GitHub.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the content rules and the pull request checklist.
 
 ## License
 
