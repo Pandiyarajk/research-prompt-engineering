@@ -86,6 +86,9 @@ Scope -> Decompose -> Plan -> Gather -> Extract (evidence log) -> Verify -> Synt
 
 ## 🛠️ Worked Example 2 (general): <title>
 
+## 🌍 Real-World Scenario
+<one scenario from a different role: context, prompts, what went wrong first, the fix, the outcome>
+
 ## ⚠️ Common Mistakes
 <table: mistake, symptom, fix>
 

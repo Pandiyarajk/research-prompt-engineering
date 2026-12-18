@@ -289,6 +289,89 @@ Sample output:
 
 ---
 
+## 🌍 Real-World Scenario: A Café Owner Chooses a Card Payment Provider
+
+**Role:** small business owner
+
+**Context:** The owner of a fictional café, the Contoso Corner Café, takes about 120 card payments a day (illustrative). The current card reader contract ends in six weeks. The owner has one evening to decide whether to renew or switch, and has never researched payment providers before.
+
+### First try: one big prompt
+
+```
+Which card payment provider is cheapest for a small café?
+```
+
+Sample output (abridged):
+
+```
+For most small cafés, a flat-rate provider is cheapest. Flat-rate
+providers charge around 1.5% per transaction with no monthly fee, while
+traditional merchant accounts charge monthly fees plus lower rates...
+```
+
+**What went wrong:**
+
+- The rates came from training data with no date. Card fees change often.
+- "Cheapest" ignored the café's own numbers: the average sale is small (illustrative: 4.50), so a fixed fee per transaction matters more than the percentage.
+- The answer named no source, so the owner could not check the 1.5% figure at all.
+- It never mentioned the exit fee on the current contract, which turned out to be the biggest single cost.
+
+### The fix: a short chain
+
+**Step 1: Scope**
+
+```
+Do not recommend anything yet. I run a small café and want to choose a
+card payment provider. Ask me up to 6 questions that would change the
+answer. Then draft a one-paragraph scoped question with placeholders for
+anything I have not told you.
+```
+
+Sample output:
+
+```
+1. How many card payments a month, and what is the average sale?
+2. What share are contactless or mobile payments?
+3. Do you need the reader to connect to a till system?
+4. What does your current contract say about ending it (notice, fees)?
+5. Do you need next-day payouts?
+6. Which country do you trade in?
+
+Draft: "Which card payment option gives the lowest total monthly cost
+for a café taking [N] payments a month at an average of [X], including
+hardware, fixed fees, percentage fees and any exit fee, with payouts
+within [Y] days?"
+```
+
+The owner fills in: about 3,600 payments a month, average sale 4.50, till integration needed, next-day payouts, and checks the current contract (exit fee: illustrative, 150).
+
+**Step 2: Decompose**
+
+```
+Break the scoped question into 4 to 5 sub-questions that can each be
+answered from a document I can find (a price page, my contract, my
+statement). Numbered list only.
+```
+
+Sample output:
+
+```
+1. What did I pay last month in total, from my current statement?
+2. What does it cost to leave my current contract early?
+3. What are the published fees (per transaction, monthly, hardware) of
+   2 to 3 alternative providers that integrate with my till?
+4. What would each have cost for last month's 3,600 payments?
+5. Which option is cheapest over 12 months, including switching costs?
+```
+
+**Step 3 onward:** the owner downloads each provider's published price page (dated), and works out sub-question 4 in a spreadsheet, not in the AI's head.
+
+**Outcome (illustrative numbers):** one alternative was cheaper per payment, but after the exit fee and new hardware it only saved money after month 9. The owner used the comparison to negotiate a lower rate with the current provider instead, and kept a one-page note with each price page and its access date for the next renewal.
+
+**Lesson:** the one-prompt answer was fluent and plausible. The chain turned "which is cheapest?" into five questions that each pointed at a document the owner could check.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |

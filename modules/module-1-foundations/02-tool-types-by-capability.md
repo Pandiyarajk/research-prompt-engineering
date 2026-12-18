@@ -164,108 +164,216 @@ words "as of my training data", and tell me exactly where I should check.
 
 ## 🛠️ Worked Example 1 (technical): Reviewing a Library's Breaking Changes
 
-**Situation:** A developer at the fictional Acme Clinic must upgrade an open-source library by one major version. The changelog is long. They want a list of breaking changes that affect their code.
+**Situation:** A developer at the fictional Acme Clinic maintains the patient booking web app. It uses `quickform`, a fictional open-source form-validation library, at version 4.8. Version 5.0 is out, and 4.x stops getting security fixes at the end of the quarter. The changelog has around 200 entries. The developer wants only the breaking changes that touch their code, before the sprint planning meeting on Monday.
 
 **Step 1: Check capabilities**
 
 ```
-Can you browse the web in this conversation? Can you read files I upload?
-Answer yes or no for each.
+Before we start, answer yes or no for each, with no explanation:
+1. Can you browse the web in this conversation?
+2. Can you read files I upload?
+3. Roughly how many pages of text can you hold at once?
 ```
 
 Sample output:
 
 ```
-Web browsing: no
-File upload: yes
+1. Web browsing: no
+2. File upload: yes
+3. About 300 pages of plain text
 ```
 
-**Decision:** no search, so the developer builds a source pack. They download the official changelog and the migration guide and upload both.
+**Decision:** no search, so the developer builds a source pack. They download `CHANGELOG.md` and `MIGRATION-4-to-5.md` from the project's official repository (about 40 pages together, well inside the limit) and upload both. They do not ask "what changed in quickform 5?" from memory, because the model may have been trained before 5.0 existed.
 
 **Step 2: Extract from the source pack only**
 
 ```
-Use ONLY the two attached files: CHANGELOG.md and MIGRATION.md.
-Do not use your own knowledge of this library.
+Use ONLY the two attached files: CHANGELOG.md and MIGRATION-4-to-5.md.
+Do not use your own knowledge of this library. If the files do not say
+something, write "not in files".
 
-List every breaking change between version 4.x and 5.0.
-For each one give:
+List every breaking change between 4.8 and 5.0. For each one give:
 | # | Change | Exact quote | File | Section heading |
 
-If a file looks cut off or you cannot read part of it, say so.
+If a file looks cut off or you cannot read part of it, say so at the end.
 ```
 
-Sample output (abridged, illustrative):
+Sample output (illustrative):
 
 ```
-| # | Change                         | Exact quote                          | File         | Section      |
-|---|--------------------------------|--------------------------------------|--------------|--------------|
-| 1 | Config loader renamed          | "loadConfig() is now readConfig()"   | MIGRATION.md | Renamed APIs |
-| 2 | Node minimum raised            | "requires a newer runtime ..."       | CHANGELOG.md | 5.0.0        |
-| 3 | Default timeout changed        | "default timeout is now 10s"         | CHANGELOG.md | 5.0.0        |
+| # | Change                          | Exact quote                                         | File         | Section        |
+|---|---------------------------------|-----------------------------------------------------|--------------|----------------|
+| 1 | validate() now returns a Promise| "validate() is now async and returns a Promise"     | MIGRATION    | Async API      |
+| 2 | Rule name changed               | "the rule 'required_if' is renamed 'requiredWhen'"  | MIGRATION    | Renamed rules  |
+| 3 | Error messages moved            | "messages are no longer bundled; import locales"    | CHANGELOG    | 5.0.0          |
+| 4 | Old browser support dropped     | "support for legacy browsers has been removed"      | CHANGELOG    | 5.0.0          |
+| 5 | Default debounce changed        | "default debounce is now 300ms (was 0)"             | CHANGELOG    | 5.0.0          |
 
-Note: CHANGELOG.md appears to end at 4.2.0 history; older entries were not
-needed for this question.
+Note: both files were read completely. CHANGELOG.md entries before 4.0
+were skipped as out of scope.
 ```
 
 **Step 3: Match against the code**
 
+The developer runs a search in their own editor and pastes only the relevant lines (no secrets, no patient data, just code):
+
 ```
-Here are the import lines and config calls from our project (pasted below).
-For each breaking change in the table, say: affects us / does not / unsure,
-and point to the line.
+Here are every quickform call in our app (file:line, code):
+
+booking/form.js:22    if (!form.validate()) { showErrors(); }
+booking/form.js:40    rules: { insurer: 'required_if:hasInsurance' }
+booking/i18n.js:5     // relies on built-in English messages
+signup/form.js:18     form.validate(); submit();
+
+For each breaking change in your table, say: affects us / does not /
+unsure. Point to the file and line. Do not suggest fixes yet.
 ```
 
-**What the capability check gave:** no guesses from old training data, every change backed by a quote from the official files, and a clear "unsure" category for the developer to look at by hand.
+Sample output (illustrative):
+
+```
+1 validate() async: AFFECTS US. booking/form.js:22 and signup/form.js:18
+  use the return value synchronously; a Promise is always truthy, so
+  invalid forms would pass.
+2 required_if renamed: AFFECTS US. booking/form.js:40.
+3 messages moved: AFFECTS US. booking/i18n.js:5 relies on bundled messages.
+4 legacy browsers: UNSURE. Depends on which browsers you support.
+5 debounce: UNSURE. No debounce setting in the lines you sent.
+```
+
+**What the capability check gave:** no guesses from old training data, every change backed by a quote from the official files, and a short "unsure" list (browser support, debounce) for the developer to check by hand. Item 1 alone would have let invalid bookings through: exactly the kind of bug a vague "summarise the changes" prompt misses.
 
 ---
 
 ## 🛠️ Worked Example 2 (general): Checking a Public Holiday Rule
 
-**Situation:** A small team manager wants to know whether a newly announced public holiday applies to part-time staff in their region this year.
+**Situation:** The manager of the fictional Contoso Bakery has 3 full-time and 5 part-time staff. On the radio she hears that the government has announced an extra public holiday this year. Two part-timers ask whether they get the day off with pay. Rotas for next month are due on Friday. (The region is left unnamed here because holiday rules differ by country; the sample output below is illustrative, not a real law.)
 
 **Step 1: Check capabilities**
 
 ```
 Can you search the web right now? What date does your training data end?
+Answer in two lines.
 ```
 
 Sample output:
 
 ```
-I can search the web. My training data ends before the current year,
-so I should search for anything announced recently.
+Web search: yes.
+Training data: ends before this year, so I may not know about this
+announcement. I will need to search.
 ```
 
 **Step 2: Search with source rules**
 
 ```
 Search for the official announcement of the new public holiday in
-[region] for [year]. Use only government websites. For each source give:
+[my region] for [this year]. Use only government websites (official
+domains for my region). For each source give:
 - Title
 - URL
 - Publication date
-- A direct quote about who is entitled to the day off
+- A direct quote about who is entitled to the day off, and whether
+  part-time employees are included
 
-If you cannot find a government source, say "not found" instead of using
-news sites.
+If you cannot find a government source, write "not found". Do not fall
+back to news sites or blogs.
 ```
 
 Sample output (illustrative):
 
 ```
-1. Title: Public holidays [year] - official notice
-   URL: [government site]
-   Published: [date]
+1. Title: Additional public holiday this year: guidance for employers
+   URL: https://www.gov.example/holidays/additional-day
+   Published: 3 March
    Quote: "The holiday applies to all employees, including part-time
    employees who would normally work on that day."
+
+2. Title: Public holidays and pay: employer guide
+   URL: https://www.gov.example/employers/holiday-pay
+   Published: 10 January (updated 4 March)
+   Quote: "Part-time employees whose normal working day falls on a public
+   holiday are entitled to be paid for that day."
 ```
 
 **Step 3: Confirm**
 
-The manager opens the link, finds the quote on the page and checks the date. The rule is confirmed in one primary source. For a payroll decision they also cross-check a second official page (Module 5).
+The manager opens both links, finds each quote on the page and checks the dates. Then she applies the rule to her own rota: the holiday is on a Monday. Three part-timers normally work Mondays, two do not. So three are entitled under the quoted rule, and the other two are not. She writes that down with both URLs, so she can show staff where the answer came from.
 
-**What the capability check gave:** the tool admitted its training cutoff, so the manager forced a live search, limited it to official sources and got a quote they could verify in under a minute.
+**What the capability check gave:** the tool admitted its training cutoff, so the manager forced a live search, limited it to official sources and got two quotes she could verify in a few minutes. A memory-only answer would have described last year's rules with full confidence.
+
+---
+
+## 🌍 Real-World Scenario: A Student's Literature Review Without Live Search
+
+**Role:** student
+
+**Context:** A final-year nursing student is writing a 3,000-word literature review on how hourly ward rounds affect patient falls. The university library gives access to journal databases. The AI tool the student uses has no web search but can read uploaded PDFs. The deadline is in ten days.
+
+### First try: asking from memory
+
+```
+Give me 8 peer-reviewed studies on hourly rounding and patient falls,
+with authors, year, journal and DOI, and summarise their findings.
+```
+
+Sample output (abridged):
+
+```
+1. [Author], 2014, Journal of Nursing Care Quality, DOI 10.xxxx/...
+   Found a 50% reduction in falls after hourly rounding.
+2. ...
+```
+
+**What went wrong:**
+
+- The tool had no search, so it answered from memory. Three of the eight DOIs did not resolve in the library catalogue, and one title could not be found anywhere. This is a common failure: the format of a citation is easy to produce, the citation itself may not exist.
+- The "50% reduction" could not be traced to any page.
+- The student had not checked the capabilities first, so they could not tell which items were remembered and which were invented.
+
+### The fix: check capabilities, then build a source pack
+
+**Step 1: Capability check**
+
+```
+Answer yes or no: can you search the web in this conversation? Can you
+read PDFs I upload? If you cannot search, say so whenever I ask for
+sources.
+```
+
+Sample output:
+
+```
+Web search: no. PDF upload: yes. Any source I list without a file
+would come from memory and must be checked.
+```
+
+**Step 2: Find sources where search actually works**
+
+The student searches the library databases directly, with the librarian's suggested terms, and downloads 6 open full-text papers. Search is done by the library tool; the AI only reads.
+
+**Step 3: Extract from the files only**
+
+```
+Use ONLY the 6 attached PDFs. For each paper give:
+| File | Study design | Setting | Sample size | Main finding on falls | Exact quote | Page |
+If a field is not in the paper, write "not stated". Do not add papers.
+```
+
+Sample output (illustrative):
+
+```
+| File   | Design          | Setting       | Sample    | Finding on falls          | Quote            | Page |
+|--------|-----------------|---------------|-----------|---------------------------|------------------|------|
+| P1.pdf | before/after    | 2 med wards   | not stated| fewer falls, not tested   | "falls decreased | 6    |
+|        |                 |               |           | for significance          |  from ... to ..."|      |
+| P4.pdf | cluster trial   | 14 units      | 14 units  | no significant difference | "no statistically| 9    |
+|        |                 |               |           |                           |  significant..." |      |
+```
+
+**Outcome:** the review now rests on six papers the student has actually opened, each claim has a page number, and the mixed results (one study found no effect) became the most interesting paragraph of the review. The memory-based list would have hidden that disagreement behind a confident single number.
+
+**Lesson:** when a tool has no search, every source it names is a memory, not a lookup. Use a tool that searches (here, the library database) to find sources, and the AI to read them.
 
 ---
 

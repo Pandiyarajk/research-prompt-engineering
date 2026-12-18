@@ -262,6 +262,89 @@ That is the "complete" test at work: one gap found and fixed before any searchin
 
 ---
 
+## 🌍 Real-World Scenario: Parents Compare Two Secondary Schools
+
+**Role:** personal decision (choosing a school)
+
+**Context:** Two parents must rank secondary schools for their 10-year-old by the application deadline in 5 weeks. There are two realistic options: the fictional Contoso Academy (closer, larger) and Northwind High School (further, smaller). Their scoped question is ready:
+
+```
+SCOPED QUESTION: Which of Contoso Academy and Northwind High School should
+we rank first for our child, who loves science and is shy in large groups,
+given a 45-minute limit on the daily journey?
+AUDIENCE: The two parents and the child
+PURPOSE: Rank the two schools on the application form
+TIME: Current published information and this year's admissions rules
+DEPTH: A one-page comparison and a ranking with reasons
+```
+
+### First try: a decomposition that looked fine
+
+```
+Break this into sub-questions.
+```
+
+Sample output:
+
+```
+1. Which school is better?
+2. What are the exam results like?
+3. What do other parents say?
+4. What is the school culture like?
+5. Which school is best for science?
+```
+
+**What went wrong:**
+
+- Q1 and Q5 are judgements, mixed in with facts and asked first.
+- Q2 and Q5 overlap (science results are part of exam results).
+- "What do other parents say?" points at forum posts that are hard to check and easy to over-weight.
+- Nothing covered the journey limit or the admission rules, which could rule a school out before anything else matters. The parents spent an evening reading reviews of a school their child might not have been eligible for.
+
+### The fix: decompose with rules and a check
+
+```
+Decompose the scoped question above into 5 to 7 sub-questions using the
+"options x criteria" pattern. Options: the two schools. Criteria: chance
+of admission, journey time, science provision, class and school size,
+support for shy or anxious pupils.
+Rules: each answerable from evidence with a source type; no overlaps;
+eligibility questions first; judgement last.
+Table: | ID | Sub-question | Type | Depends on | Likely source type |
+Then list any gaps against the scoped question.
+```
+
+Sample output (illustrative):
+
+```
+| ID  | Sub-question                                          | Type      | Depends on | Likely source type                 |
+|-----|-------------------------------------------------------|-----------|------------|------------------------------------|
+| SQ1 | What are each school's admission criteria, and how    | fact      | none       | local authority admissions booklet,|
+|     | many places went to children at our distance last yr? |           |            | school admissions policy           |
+| SQ2 | What is the door-to-door journey time at 8 am?        | fact      | none       | timed trial run, transport timetable|
+| SQ3 | What science teaching and clubs does each offer       | fact      | none       | school prospectus, curriculum pages|
+|     | in the first 3 years?                                 |           |            |                                    |
+| SQ4 | What are the school size and typical class sizes?     | fact      | none       | school website, official statistics|
+| SQ5 | What pastoral support exists for pupils moving up     | fact      | none       | school policy pages, open evening  |
+|     | who are shy or anxious?                               |           |            | questions                          |
+| SQ6 | Given SQ1-SQ5, which school should we rank first?     | judgement | SQ1-SQ5    | synthesis, with the child's view   |
+
+Gaps: the scoped question mentions the child's preference; consider asking
+the child after open evenings as input to SQ6.
+```
+
+**Parents' check against the three tests:**
+
+- Answerable: yes; SQ2 needs a real trial trip, not a map estimate, because the bus at 8 am is slower.
+- Independent: SQ3 (provision) and the old "exam results" question are separate on purpose; results tell you about past cohorts, provision tells you what their child will get.
+- Complete: SQ1 and SQ2 come first because a "no" there ends the comparison for that school.
+
+**Outcome:** SQ1 showed (illustrative) that last year Northwind High's furthest admitted pupil lived closer than the family does, so ranking it first carried a real risk of getting neither. The parents ranked Contoso Academy first and Northwind second, asked Contoso about smaller tutor groups at the open evening (SQ5), and their child felt included in the decision.
+
+**Lesson:** a decomposition that skips the "can we even do this?" questions wastes the most time. Put eligibility and hard limits first, keep facts apart from judgement, and name a checkable source for each sub-question.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |

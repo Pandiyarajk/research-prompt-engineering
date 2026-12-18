@@ -275,6 +275,84 @@ requirement no venue met.
 
 ---
 
+## 🌍 Real-World Scenario: A Developer Chases a Memory Leak With No Stop Condition
+
+**Role:** developer
+
+**Context:** A developer at the fictional Acme Clinic is told that the appointment reminder service "uses more and more memory and gets restarted every few days". The service is written in Python. They have Friday afternoon to find out whether it is a known problem in one of the libraries the service uses, before deciding whether to profile it in depth next week.
+
+### First try: research with no brief
+
+```
+Why would a Python service leak memory over several days? Search for
+known memory leak issues in the libraries we use: an HTTP client, a
+scheduler, a database driver and a templating library.
+```
+
+**What went wrong:**
+
+- The search returned dozens of old issue threads for each library. With no rule about versions, the developer read threads about versions from years ago that were already fixed.
+- With no budget, one interesting thread about the scheduler led to another, and three hours later the developer was reading about garbage collector internals.
+- There was no "done" test. At 6 pm there were 14 open tabs, some theories and no answer for Monday.
+
+### The fix: a brief with success criteria and stop conditions
+
+```
+Scoped question: Is the reminder service's memory growth explained by a
+known, documented leak in one of its four main libraries at the versions
+we run, or do we need to profile our own code?
+
+Versions (from our lock file): HTTP client 2.31, scheduler 3.10,
+database driver 2.9, templating library 3.1. (Illustrative.)
+
+Propose success criteria and stop conditions in the RESEARCH BRIEF
+format. Budget: 2 hours. Make every criterion checkable.
+```
+
+Sample output (illustrative):
+
+```
+SUCCESS CRITERIA (final answer):
+  - Coverage: each of the 4 libraries checked at our exact version.
+  - Evidence: a known leak counts only if the project's own issue tracker
+    or changelog confirms it AND it affects our version range. Blog posts
+    and forum answers are leads, not evidence.
+  - Freshness: record the date of each issue and whether it is open,
+    closed or fixed in a later version.
+  - Form: a 4-row table (library, version, known leak yes/no, source)
+    and one line: "upgrade X" or "profile our code".
+STOP CONDITIONS:
+  - Criteria met: all 4 rows filled.
+  - Found it early: if one library has a confirmed leak at our version
+    whose symptoms match, stop searching the others and move to testing
+    the upgrade.
+  - Budget: 2 hours, or 20 minutes per library.
+  - Sources exhausted: no matching issue in the tracker and changelog
+    after 20 minutes means "none found", recorded, and move on.
+REPORT AT STOP: which condition ended research; rows marked "none
+found"; what was not checked.
+```
+
+**Developer's review:** adds one criterion: "symptoms must match ours (slow growth over days, not a crash under load)". Several old threads described a different problem with the same word "leak".
+
+**Second run, with the brief:** the developer works library by library with a timer.
+
+```
+| Library     | Version | Known leak?            | Source (accessed Friday)          |
+|-------------|---------|------------------------|-----------------------------------|
+| HTTP client | 2.31    | none found (20 min)    | issue tracker, changelog          |
+| Scheduler   | 3.10    | yes, fixed in 3.11     | changelog 3.11: "fix job history  |
+|             |         |                        |  growing without limit"           |
+| DB driver   | 2.9     | not checked            | stopped early: found-it rule      |
+| Templating  | 3.1     | not checked            | stopped early: found-it rule      |
+```
+
+**Outcome (illustrative):** the scheduler matched the symptoms. The research stopped after 55 minutes, which was recorded along with the two libraries not checked. The developer upgraded the scheduler in a test environment and left it running over the weekend with a memory chart. Memory stayed flat, so the in-depth profiling was not needed. Had it kept growing, the "not checked" rows told them exactly where to look next.
+
+**Lesson:** without a stop condition, research ends when you run out of time or energy, not when you have an answer. Write the "done" test and the "found it early" rule before you search, and record what you did not check.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |
