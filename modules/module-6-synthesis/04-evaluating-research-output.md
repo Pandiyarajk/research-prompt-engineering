@@ -459,7 +459,7 @@ what the level description means and write it down for your team.
 - Use the rubric for self-review, peer review and feedback, in any field.
 
 ---
-**Next:** [Evaluation tests](../../exercises/evaluation-areas/README.md)
+**Next:** [Module 7: Chaining Patterns](../module-7-chaining-patterns/README.md)
 
-**Course complete.** Return to the [Module 6 overview](README.md) or test yourself with the
-[Module 6 MCQ](../../mcq/module6.md).
+This completes the core research chain. Test yourself with the [Module 6 MCQ](../../mcq/module6.md) and the
+[evaluation tests](../../exercises/evaluation-areas/README.md) before moving on.

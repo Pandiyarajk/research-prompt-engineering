@@ -141,3 +141,7 @@ more than 2 points, reread the criterion where you differ most.
 - [Evaluation tests](../../exercises/evaluation-areas/README.md): shorter practice with the same rubric
 - [Case studies](../../case-studies/README.md): six worked cases (the capstones use different scenarios)
 - [Module 6, Lesson 4: Evaluating research output](../module-6-synthesis/04-evaluating-research-output.md)
+
+---
+**Course complete.** Thank you for working through the research chain. Suggestions and corrections are
+welcome: see [CONTRIBUTING.md](../../CONTRIBUTING.md).
