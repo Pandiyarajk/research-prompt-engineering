@@ -3,12 +3,12 @@
 **Multi-Step Research Prompts** teaches a repeatable research chain for AI assistants:
 scope, decompose, plan, gather, extract, verify, synthesise and review.
 
-| Item | v1 |
+| Item | v2 |
 |---|---|
-| Modules | 6 |
-| Lessons | 20 (about 14 hours of study, plus about 4 hours of tests and practice) |
-| MCQs | 125, plus a selected set of 30 |
-| Real-world scenarios | 20 (one per lesson) |
+| Modules | 9 (including a capstone) |
+| Lessons | 27 (about 19 hours of study), plus 4 capstone projects of 2 to 4 hours each |
+| MCQs | 167, plus a selected set of 30 |
+| Real-world scenarios | 27 (one per lesson) |
 | Case studies | 6 end-to-end research chains |
 | Practice prompts | 19 |
 | Evaluation tests | 4, each with a fixed source pack and an answer key |

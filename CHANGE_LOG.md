@@ -1,5 +1,16 @@
 # Change Log
 
+## v2.0 (Dec-19-2026)
+
+- Module 7, Chaining Patterns: handoff formats, critique and reflection loops, research agents and
+  orchestration (optional advanced track), templates as pipelines.
+- Module 8, Ethics and Responsible Research: bias and source diversity, copyright and attribution,
+  honest disclosure and accountability.
+- Module 9, Capstone: four projects (incident postmortem, relocation decision, policy briefing, launch
+  readiness), each with a fixed source pack, planted traps and an answer key.
+- MCQs for modules 7 and 8 (42 questions; 167 in total).
+- Lesson 1.2: deep research tool list updated after a Dec-2026 check.
+
 ## v1.1 (Dec-18-2026)
 
 - Every lesson gains a Real-World Scenario section from a different role (QA, developer, manager, analyst,
@@ -19,9 +30,3 @@
 - Course structure with module objectives, a glossary and one evidence log column set used in every lesson and template.
 - `scripts/check_course.py`: link, dash, private IP and email checks. CONTRIBUTING.md with the content rules.
 - Regulation test sources checked against the FTC business guide for 16 CFR Part 435 (refund timing, delay consent, exemptions).
-
-## Planned for v2
-
-- Module 7: prompt chaining patterns, reflection loops, research agents (advanced track).
-- Module 8: ethics recap (bias and source diversity, copyright and attribution).
-- Capstone module: four projects with source packs and worked answers.

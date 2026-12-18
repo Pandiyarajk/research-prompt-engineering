@@ -7,8 +7,8 @@
 [![Check course](https://github.com/Pandiyarajk/research-prompt-engineering/actions/workflows/check-course.yml/badge.svg)](https://github.com/Pandiyarajk/research-prompt-engineering/actions/workflows/check-course.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Level](https://img.shields.io/badge/level-beginner%20to%20advanced-orange.svg)
-![Lessons](https://img.shields.io/badge/lessons-20-brightgreen.svg)
-![MCQs](https://img.shields.io/badge/MCQs-125-purple.svg)
+![Lessons](https://img.shields.io/badge/lessons-27-brightgreen.svg)
+![MCQs](https://img.shields.io/badge/MCQs-167-purple.svg)
 ![Tool neutral](https://img.shields.io/badge/works%20with-any%20AI%20assistant-lightgrey.svg)
 
 [Start the course](modules/module-1-foundations/README.md) · [Quick start](QUICK_START.md) · [Case studies](case-studies/README.md) · [Templates](templates/research-prompt-templates.md) · [Index](INDEX.md)
@@ -106,8 +106,11 @@ Every lesson has a **technical** and a **general** worked example, plus a real-w
 | 4 | [Gathering](modules/module-4-gathering/README.md) | Iterative search loops · Evidence log · Long documents and context | 🟡 Intermediate | ~2 h |
 | 5 | [Verification](modules/module-5-verification/README.md) | Credibility · Cross-checking · Recency and dates · Hallucinated citations | 🟡 Intermediate | ~3 h |
 | 6 | [Synthesis](modules/module-6-synthesis/README.md) | Summarise vs synthesise · Decision memos · Confidence · Evaluating output | 🔴 Advanced | ~3 h |
+| 7 | [Chaining Patterns](modules/module-7-chaining-patterns/README.md) | Handoff formats · Critique loops · Research agents (optional) · Templates as pipelines | 🔴 Advanced | ~3 h |
+| 8 | [Ethics](modules/module-8-ethics/README.md) | Bias and source diversity · Copyright and attribution · Honest disclosure | 🟡 Intermediate | ~2 h |
+| 9 | [Capstone](modules/module-9-capstone/README.md) | Four projects: postmortem · relocation · policy briefing · launch readiness | 🔴 Advanced | 2-4 h each |
 
-**20 lessons · about 14 hours of study · plus about 4 hours of tests and practice**
+**27 lessons · about 19 hours of study · plus tests, practice and a capstone project**
 
 ---
 
@@ -119,7 +122,8 @@ Every lesson has a **technical** and a **general** worked example, plus a real-w
 | 📝 [Prompt templates](templates/research-prompt-templates.md) | A copy-paste template for every step of the chain |
 | 🏋️ [Practice prompts](exercises/practice-prompts.md) | 19 short tasks across the chain |
 | 🎯 [Evaluation tests](exercises/evaluation-areas/README.md) | 4 tests with fixed source packs, answer keys and a scoring rubric |
-| ✅ [MCQs](mcq/) | 125 questions, plus a [selected 30](mcq/selected-30-mcqs.md) for a quick check |
+| 🏆 [Capstone projects](modules/module-9-capstone/README.md) | 4 projects with fixed source packs, answer keys and rubric scoring |
+| ✅ [MCQs](mcq/) | 167 questions across 8 modules, plus a [selected 30](mcq/selected-30-mcqs.md) for a quick check |
 
 ---
 
@@ -141,9 +145,10 @@ Short on time? [QUICK_START.md](QUICK_START.md) has 1-hour, 1-day and full-cours
 ## 🗺️ Roadmap
 
 - [x] **v1:** Modules 1-6, MCQs, evaluation tests, templates, case studies
-- [ ] **v2:** Prompt chaining patterns and research agents (advanced track)
-- [ ] **v2:** Ethics module: bias, source diversity, attribution
-- [ ] **v2:** Capstone projects with source packs and worked answers
+- [x] **v2:** Module 7 chaining patterns and research agents (advanced track)
+- [x] **v2:** Module 8 ethics: bias, source diversity, attribution, disclosure
+- [x] **v2:** Module 9 capstone projects with source packs and worked answers
+- [ ] **Next:** ideas welcome, open an issue
 
 See [CHANGE_LOG.md](CHANGE_LOG.md).
 
