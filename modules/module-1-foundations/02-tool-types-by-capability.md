@@ -443,7 +443,7 @@ Tools change quickly. This list names a few well-known public examples per categ
 |---|---|---|
 | General chat assistants | Reasoning, drafting; many plans add web search and file upload | ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Microsoft Copilot |
 | Search-first answer engines | Live search with sources shown next to the answer | Perplexity |
-| Deep research modes | A longer, multi-step search run that returns a report with sources | Research modes offered inside some general assistants, for example ChatGPT and Gemini |
+| Deep research modes | A longer, multi-step search run that returns a report with sources | Research modes inside several assistants: deep research in ChatGPT, Gemini and Perplexity, Research in Claude, the Researcher agent in Microsoft 365 Copilot (availability depends on plan) |
 | Source-grounded notebooks | Answers only from documents you upload (a ready-made source pack) | NotebookLM (Google) |
 | Academic literature search | Search over research papers, with paper links | Semantic Scholar, Google Scholar; AI-assisted tools such as Elicit and Consensus |
 | Local models | Run a model on your own computer; often no search, data stays local | Ollama, LM Studio (as runners for open-weight models) |
@@ -451,6 +451,7 @@ Tools change quickly. This list names a few well-known public examples per categ
 Notes:
 
 - Whether a given tool has search, file reading or inline citations can depend on the plan, the mode selected and the date. Use the capability card from Exercise 1 to test it yourself.
+- This list was checked against public product coverage in Dec-2026. Names and plans change: confirm on the vendor's own pages.
 - Context lengths and training cutoffs are deliberately not listed here because they change with each model release.
 - Your organisation may approve or forbid specific tools. Follow that policy before this list.
 
