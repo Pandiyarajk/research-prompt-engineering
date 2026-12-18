@@ -1,0 +1,23 @@
+# Course content checks: broken links, dashes, private IPs and real-looking emails.
+# Author: Pandiyaraj Karuppasamy
+# Date: Dec-18-2026
+name: Check course
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run course checks
+        run: python3 scripts/check_course.py
