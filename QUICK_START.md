@@ -11,7 +11,7 @@
 |---|---|
 | 1 hour | Lesson 1.1, then lesson 2.2 (decomposition), then try one template from [templates](templates/research-prompt-templates.md) |
 | 1 day | Modules 1 to 3, then the [practice prompts](exercises/practice-prompts.md) |
-| The full course | Modules 1 to 6 in order (about 14 hours), the MCQs after each module, then one [evaluation test](exercises/evaluation-areas/README.md) |
+| The full course | Modules 1 to 8 in order (about 19 hours), the MCQs after each module, one [evaluation test](exercises/evaluation-areas/README.md), then one [capstone project](modules/module-9-capstone/README.md) |
 
 ## Rules from lesson 1.3, before you start
 

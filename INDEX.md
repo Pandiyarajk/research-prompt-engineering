@@ -42,6 +42,27 @@
 3. [Confidence and Uncertainty](modules/module-6-synthesis/03-confidence-and-uncertainty.md)
 4. [Evaluating Research Output](modules/module-6-synthesis/04-evaluating-research-output.md)
 
+## Module 7: Chaining Patterns
+
+1. [Handoff Formats](modules/module-7-chaining-patterns/01-handoff-formats.md)
+2. [Critique and Reflection Loops](modules/module-7-chaining-patterns/02-critique-and-reflection-loops.md)
+3. [Research Agents and Orchestration (optional, advanced)](modules/module-7-chaining-patterns/03-research-agents-and-orchestration.md)
+4. [Templates as Pipelines](modules/module-7-chaining-patterns/04-templates-as-pipelines.md)
+
+## Module 8: Ethics and Responsible Research
+
+1. [Bias and Source Diversity](modules/module-8-ethics/01-bias-and-source-diversity.md)
+2. [Copyright and Attribution](modules/module-8-ethics/02-copyright-and-attribution.md)
+3. [Honest Disclosure and Accountability](modules/module-8-ethics/03-honest-disclosure-and-accountability.md)
+
+## Module 9: Capstone Projects
+
+- [Overview and grading](modules/module-9-capstone/README.md)
+1. [Incident postmortem](modules/module-9-capstone/01-incident-postmortem-research.md) ([answers](modules/module-9-capstone/01-incident-postmortem-research-answers.md))
+2. [Relocation decision](modules/module-9-capstone/02-relocation-decision.md) ([answers](modules/module-9-capstone/02-relocation-decision-answers.md))
+3. [Policy briefing](modules/module-9-capstone/03-policy-briefing.md) ([answers](modules/module-9-capstone/03-policy-briefing-answers.md))
+4. [Product launch readiness](modules/module-9-capstone/04-product-launch-readiness.md) ([answers](modules/module-9-capstone/04-product-launch-readiness-answers.md))
+
 ## Case studies
 
 - [Overview](case-studies/README.md)
@@ -54,7 +75,7 @@
 
 ## Practice and assessment
 
-- MCQs: [M1](mcq/module1.md) | [M2](mcq/module2.md) | [M3](mcq/module3.md) | [M4](mcq/module4.md) | [M5](mcq/module5.md) | [M6](mcq/module6.md) | [Selected 30](mcq/selected-30-mcqs.md)
+- MCQs: [M1](mcq/module1.md) | [M2](mcq/module2.md) | [M3](mcq/module3.md) | [M4](mcq/module4.md) | [M5](mcq/module5.md) | [M6](mcq/module6.md) | [M7](mcq/module7.md) | [M8](mcq/module8.md) | [Selected 30](mcq/selected-30-mcqs.md)
 - [Practice prompts](exercises/practice-prompts.md)
 - [Evaluation tests and rubric](exercises/evaluation-areas/README.md)
 - [Prompt templates](templates/research-prompt-templates.md)
