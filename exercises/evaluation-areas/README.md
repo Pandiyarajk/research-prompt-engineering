@@ -29,6 +29,8 @@ Scope -> Decompose -> Plan -> Gather -> Extract (evidence log) -> Verify -> Synt
 | Summarise a regulation | [summarise-a-regulation-research-prompt-test.md](summarise-a-regulation-research-prompt-test.md) | [answers](summarise-a-regulation-research-prompt-test-answers.md) | General | Explain a public US federal rule on order shipping to a small online shop |
 | Vendor shortlist | [vendor-shortlist-research-prompt-test.md](vendor-shortlist-research-prompt-test.md) | [answers](vendor-shortlist-research-prompt-test-answers.md) | General | Shortlist fictional event-catering vendors for a fictional charity |
 
+All organisations, products and sources in the packs are fictional, except the regulation test, which paraphrases a public US regulation (16 CFR Part 435). Do not search for the fictional names online.
+
 ## How the tests work
 
 1. **Read the scenario and the source pack.** The source pack is the only evidence. Do not use live search: the answer key depends on the pack staying fixed.
@@ -53,7 +55,7 @@ Score each of the five criteria from 0 to 4. Maximum 20.
 
 ### Pass mark
 
-- **Pass:** 14 of 20 or more, **and** no criterion at 0, **and** Verification at 2 or more.
+- **Pass:** 14 of 20 or more, **and** no criterion at 0, **and** Verification at 2 or more, **and** Citations at 2 or more.
 - **Strong:** 17 of 20 or more.
 - Any invented source or invented citation (a source ID that does not exist, or a claim the cited source does not make) caps the Citations score at 1.
 

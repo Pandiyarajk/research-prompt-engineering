@@ -291,7 +291,7 @@ one revised query that changes only one thing. Say what you changed.
 | Pasting the full question as the query | Long query, opinion pages | Extract 3 to 6 key nouns |
 | Ignoring expert vocabulary | Missing papers, standards, docs | Ask the AI for the terms specialists use |
 | Changing many things at once | You cannot tell what fixed it | Change one element per revision |
-| Not logging which query found what | Cannot trace gaps later | Keep a query column in the evidence log (Module 4) |
+| Not logging which query found what | Cannot trace gaps later | Save the queries with the research plan and note in the evidence log which sub-question each row answers |
 | Brand-specific syntax in the plan | Plan breaks when the tool changes | Describe intent (date filter, exact phrase); let the tool translate |
 
 ---

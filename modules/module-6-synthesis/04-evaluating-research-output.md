@@ -126,7 +126,7 @@ One fake citation is enough to lose a reader's trust in the whole piece.
 These bands are a suggested starting point, not a standard. Adjust them for your team.
 
 The course evaluation tests use this same rubric with a stricter pass mark (14 of 20, no criterion at 0,
-Verification at 2 or more). See [Evaluation tests](../../exercises/evaluation-areas/README.md).
+Verification and Citations at 2 or more). See [Evaluation tests](../../exercises/evaluation-areas/README.md).
 
 ---
 
@@ -339,5 +339,7 @@ what the level description means and write it down for your team.
 - Use the rubric for self-review, peer review and feedback, in any field.
 
 ---
+**Next:** [Evaluation tests](../../exercises/evaluation-areas/README.md)
+
 **Course complete.** Return to the [Module 6 overview](README.md) or test yourself with the
 [Module 6 MCQ](../../mcq/module6.md).

@@ -13,7 +13,7 @@ clearly fictional organisations (for example "Northwind Logistics", "Acme Clinic
 ## Rules for all content
 
 - Tool-neutral: describe tools by capability (has web search, reads files, context length, shows citations),
-  never by brand. Named tools appear only in the dated appendix of lesson 1.02, marked "as of Dec-2026".
+  never by brand. Named tools appear only in the dated appendix of lesson 1.2, marked "as of Dec-2026".
 - No invented statistics presented as real. Example numbers are marked as illustrative.
 - Prompts are shown in fenced code blocks; weak prompt first, then the strong version and why.
 - Plain English, short paragraphs. No em or en dashes.
@@ -39,7 +39,7 @@ Lessons per module: M1 3, M2 3, M3 3, M4 3, M5 4, M6 4 (20 lessons). Each lesson
 | Scoped question | The question with audience, purpose, boundaries (time, region, depth) stated |
 | Sub-question | One answerable part of the scoped question |
 | Research plan | The ordered list of sub-questions, sources and queries, produced before gathering |
-| Evidence log | Table of findings: claim, quote, source, URL, publication date, access date |
+| Evidence log | Table of findings with these columns, in this order: `# | Sub-q | Claim | Quote | Source | URL | Publication date | Access date | P/S` (P/S = primary or secondary source) |
 | Source pack | A fixed set of excerpts given to the AI instead of live search |
 | Handoff format | The structured output of one step that the next step takes as input |
 | Stop condition | The rule that says research is enough (criteria met, budget used, sources exhausted) |

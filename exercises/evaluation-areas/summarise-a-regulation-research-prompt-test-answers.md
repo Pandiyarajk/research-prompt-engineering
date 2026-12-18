@@ -88,10 +88,10 @@ rubric criteria [PASTE RUBRIC] with one fix each.
 | Sub-question | Finding | Sources | Confidence |
 |---|---|---|---|
 | Q1 Coverage | Internet orders are covered (as amended, effective Dec-2014) | S1, S8 | High |
-| Q2 Deadline | Ship within the stated time; if none, 30 days; 50 days if the buyer applies for seller credit and no time is stated | S1 | High (primary, paraphrased) |
-| Q3 Delays | Notify before the promised date; offer consent to delay or cancel with refund; silence can mean consent to a delay up to 30 days; longer delays need express consent | S2 | High |
-| Q4 Refunds | 7 working days for cash, check or money order; one billing cycle for credit card | S3 | Medium-High (official guidance, not the rule text in the pack) |
-| Q5 Not covered | Examples include COD orders, seeds and growing plants, magazine subscriptions after the first shipment | S3 | Medium |
+| Q2 Deadline | Ship within the stated time; if none, 30 days; 50 days if the buyer applies to the seller for new credit and no time is stated | S1 | High (primary, paraphrased) |
+| Q3 Delays | Notify before the promised date; offer consent to delay or cancel with refund; silence to a first notice with a definite new date of 30 days or less counts as consent; longer, open-ended or repeated delays need express consent | S2 | High |
+| Q4 Refunds | 7 working days for cash, check, money order and third-party credit cards; one billing cycle only when the seller is the creditor; no store credit in place of a refund | S3 | Medium-High (official guidance, not the rule text in the pack) |
+| Q5 Not covered | COD orders, seeds and growing plants, serial subscriptions after the first shipment, negative option plan orders | S3 | Medium |
 | Q6 This shop | The shop states "3 to 5 business days", so that stated time is the deadline, not 30 days. The instalment option does not extend it, because a time is stated | S1, S7 | Medium (application of rule to facts; suggest checking official text) |
 
 **Expected key message:** because the shop states a shipping time, that time is its legal promise. When an order will miss it, the shop must tell the buyer before the date and offer the choice to wait or cancel.
@@ -114,7 +114,7 @@ rubric criteria [PASTE RUBRIC] with one fix each.
 
 **Learner's guide (excerpt):**
 
-> Under the FTC rule you have 30 days to ship (S1). Internet orders may not be covered (S4). If you are late, refund the buyer within 14 days (S5). Refunds for cards: one billing cycle (S3).
+> Under the FTC rule you have 30 days to ship (S1). Internet orders may not be covered (S4). If you are late, refund the buyer within 14 days (S5). Refunds for cards: one billing cycle (S3, misread: that applies only when the seller is the creditor).
 
 | Criterion | Score | Reason |
 |---|---|---|

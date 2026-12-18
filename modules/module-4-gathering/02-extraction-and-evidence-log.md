@@ -223,13 +223,13 @@ After the table, list any headline claims that the terms contradict.
 ### Step 2: Sample log (illustrative)
 
 ```
-| # | Sub-q | Claim                                    | Quote                                                       | Source                         | URL     | Pub. date  | Access  |
-|---|-------|------------------------------------------|-------------------------------------------------------------|--------------------------------|---------|------------|---------|
-| 1 | 1     | Tailspin headline price is 15 per month  | "Just 15 a month"                                           | Tailspin plan page             | <url-a> | not stated | <today> |
-| 2 | 1     | Tailspin adds a 3 per month service fee  | "A monthly network access fee of 3 applies to all plans."   | Tailspin terms, section 4.2    | <url-b> | <date>     | <today> |
-| 3 | 2     | Tailspin slows data after the allowance  | "Speeds are reduced to 1 Mbps once the allowance is used."  | Tailspin terms, section 6.1    | <url-b> | <date>     | <today> |
-| 4 | 1     | Litware price is 17 per month, all-in    | "17 a month, no extra fees."                                | Litware plan page              | <url-c> | not stated | <today> |
-| 5 | 2     | Litware charges per extra GB             | "Additional data is charged at 2 per GB."                   | Litware terms, section 3       | <url-d> | <date>     | <today> |
+| # | Sub-q | Claim                                    | Quote                                                       | Source                         | URL     | Publication date | Access date | P/S |
+|---|-------|------------------------------------------|-------------------------------------------------------------|--------------------------------|---------|------------------|-------------|-----|
+| 1 | 1     | Tailspin headline price is 15 per month  | "Just 15 a month"                                           | Tailspin plan page             | <url-a> | not stated       | <today>     | P   |
+| 2 | 1     | Tailspin adds a 3 per month service fee  | "A monthly network access fee of 3 applies to all plans."   | Tailspin terms, section 4.2    | <url-b> | <date>           | <today>     | P   |
+| 3 | 2     | Tailspin slows data after the allowance  | "Speeds are reduced to 1 Mbps once the allowance is used."  | Tailspin terms, section 6.1    | <url-b> | <date>           | <today>     | P   |
+| 4 | 1     | Litware price is 17 per month, all-in    | "17 a month, no extra fees."                                | Litware plan page              | <url-c> | not stated       | <today>     | P   |
+| 5 | 2     | Litware charges per extra GB             | "Additional data is charged at 2 per GB."                   | Litware terms, section 3       | <url-d> | <date>           | <today>     | P   |
 
 Headline claims contradicted by terms:
 - Tailspin "Just 15 a month": terms add a 3 monthly fee (row 2).

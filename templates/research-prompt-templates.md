@@ -3,7 +3,8 @@
 Copyable prompts for every step of the research chain. Replace each `[PLACEHOLDER]` before use. Each template states its **handoff format**, so the output of one step pastes straight into the next.
 
 ```
-Scope -> Decompose -> Plan -> Gather (query) -> Extract (evidence log) -> Verify -> Synthesise -> Review (critique) -> Final report
+Scope -> Decompose -> Plan -> Gather -> Extract (evidence log) -> Verify -> Synthesise -> Review
+(plus a Query template for Gather and a Final report template after Review)
 ```
 
 ---
@@ -114,7 +115,7 @@ Sub-questions: [PASTE IDS AND SUB-QUESTIONS]
 Sources: [PASTE SOURCE PACK OR SEARCH RESULTS]
 Access date: [TODAY]
 
-Columns: Claim | Quote (exact words) | Source ID | URL (or "pack") | Publication date | Access date | Sub-question
+Columns: # | Sub-q | Claim | Quote (exact words) | Source | URL (or "pack") | Publication date | Access date | P/S
 
 Rules:
 - Quote exactly. If you paraphrase, write "(paraphrase)" in the Claim column.
