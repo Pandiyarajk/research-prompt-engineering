@@ -8,6 +8,8 @@ scope, decompose, plan, gather, extract, verify, synthesise and review.
 | Modules | 6 |
 | Lessons | 20 (about 14 hours of study, plus about 4 hours of tests and practice) |
 | MCQs | 125, plus a selected set of 30 |
+| Real-world scenarios | 20 (one per lesson) |
+| Case studies | 6 end-to-end research chains |
 | Practice prompts | 19 |
 | Evaluation tests | 4, each with a fixed source pack and an answer key |
 | Templates | 9 (the 8 chain steps, with Gather split into Query, plus a Final report) |
@@ -24,6 +26,6 @@ scope, decompose, plan, gather, extract, verify, synthesise and review.
 ## Design choices
 
 - Tool-neutral: tools are described by capability. Named tools appear only in a dated appendix (lesson 1.2).
-- Every lesson has a technical and a general worked example.
+- Every lesson has a technical and a general worked example, plus a real-world scenario from another role.
 - All organisations and figures in the examples are fictional or marked illustrative.
 - Tests use fixed source packs, so answer keys do not drift with live search results.

@@ -42,6 +42,16 @@
 3. [Confidence and Uncertainty](modules/module-6-synthesis/03-confidence-and-uncertainty.md)
 4. [Evaluating Research Output](modules/module-6-synthesis/04-evaluating-research-output.md)
 
+## Case studies
+
+- [Overview](case-studies/README.md)
+1. [QA: flaky test root cause](case-studies/01-qa-flaky-test-root-cause.md)
+2. [Developer: library choice](case-studies/02-developer-library-choice.md)
+3. [Manager: build vs buy](case-studies/03-manager-build-vs-buy.md)
+4. [Analyst: market sizing](case-studies/04-analyst-market-sizing.md)
+5. [Student: literature review](case-studies/05-student-literature-review.md)
+6. [Personal: big purchase](case-studies/06-personal-big-purchase.md)
+
 ## Practice and assessment
 
 - MCQs: [M1](mcq/module1.md) | [M2](mcq/module2.md) | [M3](mcq/module3.md) | [M4](mcq/module4.md) | [M5](mcq/module5.md) | [M6](mcq/module6.md) | [Selected 30](mcq/selected-30-mcqs.md)
