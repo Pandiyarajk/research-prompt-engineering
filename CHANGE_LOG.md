@@ -1,5 +1,13 @@
 # Change Log
 
+## v1.1 (Dec-18-2026)
+
+- Every lesson gains a Real-World Scenario section from a different role (QA, developer, manager, analyst,
+  student, small business, personal decisions), with the first attempt, what went wrong and the fix.
+- Thin worked examples rewritten as concrete situations; placeholders replaced.
+- New `case-studies/`: six end-to-end research chains, from a flaky test to buying a car.
+- README redesigned: chain diagram, role table, course map, roadmap.
+
 ## v1.0 (Dec-18-2026)
 
 - Modules 1 to 6: 20 lessons, each with a technical and a general worked example.

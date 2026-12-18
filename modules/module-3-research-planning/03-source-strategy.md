@@ -144,17 +144,19 @@ For each sub-question give:
 ## 🛠️ Worked Example 1 (technical): Does This Browser Support a Web Feature?
 
 **Situation.** A front-end tester at a fictional retailer, Contoso Outdoor, must decide whether
-a new web platform feature can be used without a fallback for their supported browsers.
+a new web platform feature can be used without a fallback for their supported browsers. The
+designers want the CSS `:has()` selector to highlight a product card when its checkbox is
+ticked, which removes about 40 lines of script (illustrative figure).
 
 ### Step 1: Map sub-questions to sources
 
 ```
-Scoped question: "Can we use web feature <feature> without a fallback,
+Scoped question: "Can we use the CSS :has() selector without a fallback,
 given that we support the current and previous major version of the
 four most-used desktop browsers?"
 
 Sub-questions:
-1. What does the specification define for <feature>, and what is its
+1. What does the specification define for :has(), and what is its
    status?
 2. Which browser versions ship it, enabled by default?
 3. Are there known bugs that affect our use case?
@@ -264,6 +266,87 @@ For each sub-question in my research plan:
 Return the plan table with the "Source types" column filled.
 Describe sources by kind, never by brand.
 ```
+
+---
+
+## 🌍 Real-World Scenario
+
+**Role:** personal decision (comparing home contents insurance)
+**People:** a renter, Sam (fictional), moving into a flat with a laptop, a bike and a camera
+
+### Context
+
+Sam has two quotes for contents insurance from fictional insurers, Fourth Coffee Insurance and
+Alpine Ski House Cover. The prices are close. Sam's real question is: "Which policy actually
+pays out if my bike is stolen from the shared hallway, or my laptop is damaged at a café?"
+Figures in this scenario are illustrative.
+
+### First try
+
+```
+Compare Fourth Coffee Insurance and Alpine Ski House Cover contents
+insurance. Which is better for a renter?
+```
+
+**What went wrong.** The AI built its answer from a comparison website and customer review
+scores. It said both "cover theft" and that one had "better customer service". It did not look
+at the policy wording at all. Comparison tables summarise the headline cover, and theft from a
+shared hallway or damage away from home is exactly where policies differ. Review scores are
+secondary sources about service, not about what is covered.
+
+### The fix: a source strategy
+
+```
+Scoped question: "For a renter with a laptop, a bike and a camera,
+which of these two contents policies pays out for (a) theft of a bike
+from a shared hallway, (b) accidental damage to a laptop away from
+home, and what excess and limits apply?"
+
+For each sub-question, list primary and secondary sources by kind, say
+which is deciding, and give one independence risk. If no primary
+source is likely, say so. Table format.
+```
+
+Sample output (illustrative):
+
+```
+| # | Sub-question                    | Primary                                 | Secondary                       | Deciding | Independence risk                         |
+|---|---------------------------------|-----------------------------------------|---------------------------------|----------|-------------------------------------------|
+| 1 | Bike theft from shared hallway? | Policy wording: theft, exclusions       | Comparison tables, reviews      | Primary  | Tables copy the insurer's summary         |
+| 2 | Laptop damage away from home?   | Policy wording: "away from home" add-on | Insurer FAQ pages, blog posts   | Primary  | FAQ is marketing, may omit conditions     |
+| 3 | Excess and item limits?         | Policy schedule and key facts document  | Quote summary email             | Primary  | Quote may show defaults, not my options   |
+| 4 | How are claims handled?         | Regulator or ombudsman complaint data   | Customer reviews                | Mixed    | Reviews skew to angry or delighted people |
+```
+
+### What Sam found
+
+Reading the policy wording (primary) changed the picture. One policy excluded theft from
+"communal areas" unless there was forced entry. The other covered it, but only with the bike
+locked to a fixed object, and only up to a set limit per bicycle. Laptop damage away from home
+was an optional add-on in both, with different single-item limits. None of this appeared in the
+comparison table Sam had first looked at.
+
+For sub-question 4, Sam accepted that the best available evidence was mixed. The plan labelled
+the expected confidence Medium, which stopped Sam from treating review scores as proof.
+
+### The prompt Sam used while gathering
+
+```
+Answer sub-questions 1 to 3 only from the policy wording, key facts
+document and schedule I paste below. For every claim, give the section
+and page. If the wording does not cover the case, write "not stated in
+the policy" instead of guessing. Do not use comparison sites or
+reviews for these three.
+```
+
+### Outcome
+
+Sam chose the slightly more expensive policy, added the away-from-home cover, and bought a
+better lock so the bike condition was met. Every reason fits in a short note with page
+references, which Sam saved in case of a claim.
+
+**Lesson for you.** For "what is covered" questions, the contract is the only deciding source.
+Everything else is a map to it. (This is research method, not financial advice.)
 
 ---
 

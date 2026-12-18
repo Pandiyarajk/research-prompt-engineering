@@ -177,14 +177,15 @@ Do not add any claim that is not already in the logs.
 ## 🛠️ Worked Example 1 (technical): Finding Breaking Changes in a Year of Release Notes
 
 **Situation.** A test automation team plans to upgrade a widely used open source web framework
-by four minor versions. The combined release notes are very long. Sub-question: "Which changes
+by four minor versions: the fictional framework "Brightway", from 4.2 to 4.6. The combined
+release notes run to about 60 pages (illustrative), far more than anyone reads in one sitting. Sub-question: "Which changes
 between our current version and the target version could break our tests?"
 
 ### Step 1: Outline
 
 ```
 Step 1. Below is a list of release-note pages, one per version, from
-<current> to <target>, with their lengths. Propose how to split them
+4.2 to 4.6, with their lengths. Propose how to split them
 into chunks of at most about 10 pages each, by version and section.
 Do not extract anything yet.
 ```
@@ -192,11 +193,11 @@ Do not extract anything yet.
 Sample output (illustrative):
 
 ```
-Chunk A: <v1> notes, "Breaking changes" + "Deprecations"
-Chunk B: <v1> notes, "Bug fixes"
-Chunk C: <v2> notes, all sections (short)
-Chunk D: <v3> notes, "Breaking changes" + "Deprecations"
-Chunk E: <v4> notes, "Breaking changes" + "Behaviour changes"
+Chunk A: 4.3 notes, "Breaking changes" + "Deprecations"
+Chunk B: 4.3 notes, "Bug fixes"
+Chunk C: 4.4 notes, all sections (short)
+Chunk D: 4.5 notes, "Breaking changes" + "Deprecations"
+Chunk E: 4.6 notes, "Breaking changes" + "Behaviour changes"
 Sections like "Documentation" and "Contributors" can be skipped for
 this sub-question.
 ```
@@ -218,8 +219,8 @@ Sample rows (illustrative):
 ```
 | # | Version | Claim                                            | Quote                                                       | Impact |
 |---|---------|--------------------------------------------------|-------------------------------------------------------------|--------|
-| 1 | <v1>    | Default request timeout changed from 30s to 10s  | "The default timeout is now 10 seconds (was 30)."           | High: slow test endpoints will fail |
-| 2 | <v3>    | Old config key renamed                           | "<old_key> is deprecated in favour of <new_key>."           | Medium: warnings now, errors later  |
+| 1 | 4.3     | Default request timeout changed from 30s to 10s  | "The default timeout is now 10 seconds (was 30)."           | High: slow test endpoints will fail |
+| 2 | 4.5     | Old config key renamed                           | "`server.wait` is deprecated in favour of `server.timeout`."           | Medium: warnings now, errors later  |
 ```
 
 ### Step 3: Reduce
@@ -236,7 +237,7 @@ Neither chunk alone made that obvious.
 ### Step 4: Spot-check
 
 The engineer checks the High-impact rows against the original notes. All quotes match. One
-Medium row had the version wrong (the change was in v2, not v3); it is corrected.
+Medium row had the version wrong (the change was in 4.4, not 4.5); it is corrected.
 
 **What the method did.** A single "what are the breaking changes?" question over everything
 would likely have listed only items under "Breaking changes" headings and missed the default
@@ -345,6 +346,97 @@ every claim.
 <excerpt>
 ...
 ```
+
+---
+
+## 🌍 Real-World Scenario
+
+**Role:** QA engineer
+**Organisation:** Fabrikam Payments (fictional), team testing a new refunds feature
+
+### Context
+
+The QA engineer has to write test cases for partial refunds. The source is a 180-page product
+specification (fictional, with all customer and partner names removed) that covers the whole
+payments platform. Refund rules are spread across several chapters: a refunds chapter, a
+currency chapter, an appendix of error codes and a list of change requests at the back.
+Figures in this scenario are illustrative.
+
+### First try: paste everything
+
+```
+Here is our payments specification (attached). List every rule about
+partial refunds so I can write test cases.
+```
+
+**What went wrong.** The AI returned 11 neat rules, all from the refunds chapter. It missed the
+rounding rule for partial refunds in other currencies (in the currency chapter), and one rule it
+listed had been changed by a change request in the last appendix. It also did not say which
+pages it had actually read. Two of the 11 rules had no page reference and could not be found in
+the document at all. With a document this long, the tool had either skimmed or dropped content,
+and the output gave no sign of which.
+
+### The fix: outline, map, reduce
+
+Step 1, outline:
+
+```
+Do not answer content questions yet. Return the outline of the attached
+specification: chapter and section headings with page ranges. Mark
+every section that may affect partial refunds, including currency
+handling, error codes, limits and change requests. State which pages
+you could and could not read.
+```
+
+The outline marked six areas, including Appendix D, "Approved change requests". The engineer
+would not have looked there first.
+
+Step 2, map (run once per chunk of about 10 pages):
+
+```
+Chunk label: Spec v3.2, chapter 7 "Refunds", pages 64-73.
+Extract into the evidence log: #, Sub-q, Claim (one rule per row),
+Quote, Source (chapter, section, page), URL or file, Publication date,
+Access date, P/S. No quote, no row.
+Sub-question: "What rules govern partial refunds?"
+Also note any rule that refers to another section.
+```
+
+Step 3, reduce:
+
+```
+Merge the logs from all chunks. Remove duplicates. Where a change
+request in Appendix D modifies a rule, keep both rows and mark the
+older one "superseded by CR-<number>". List cross-references that
+point to sections not yet extracted. Add no new claims.
+```
+
+Sample merged rows (illustrative):
+
+```
+| # | Claim                                         | Quote                                                               | Source               | Note                    |
+|---|-----------------------------------------------|---------------------------------------------------------------------|----------------------|-------------------------|
+| 4 | Up to 5 partial refunds per payment           | "A payment may be partially refunded no more than five times."       | Ch.7 s7.3 p.66       | superseded by CR-118    |
+| 5 | Up to 10 partial refunds per payment          | "Raise the partial refund limit from five to ten per payment."       | App. D, CR-118, p.171| current                 |
+| 9 | Refund amounts round half up in minor units   | "Converted refund amounts are rounded half up to the minor unit."    | Ch.9 s9.4 p.88       | applies to all refunds  |
+```
+
+### What still went wrong, and the fix
+
+A spot-check of five rows found one wrong page number (p.67, not p.66). The engineer added a
+check to the map prompt: "Copy the page number printed at the bottom of the page, not the PDF
+page index." The page numbers then matched.
+
+### Outcome
+
+The final log had 17 rules (illustrative), each with a quote and page, two marked superseded.
+The engineer wrote test cases straight from the rows, with the row number in each test's
+description. In review, the product owner confirmed the change request and asked for one more
+case on rounding. When a test failed later, the team could trace it to a specific sentence on a
+specific page within seconds.
+
+**Lesson for you.** In a long document the rule you need is often not where its title says.
+The outline found the appendix, and the reduce step caught the superseded rule.
 
 ---
 

@@ -294,6 +294,96 @@ instead of a guess.
 
 ---
 
+## 🌍 Real-World Scenario
+
+**Role:** the owner of a fictional bakery with two shops, "Fourth Coffee Bakehouse".
+
+**Context:** Flour costs went up and the owner wants to compare three flour suppliers before signing a
+one-year contract. She has their price lists, delivery terms from emails, and a few reviews from other
+bakers in a trade forum. She asks an AI to help. Supplier names and all numbers are fictional and
+illustrative.
+
+### The first try
+
+```
+Compare these three flour suppliers and tell me which is best.
+```
+
+**Sample output (shortened):**
+
+```
+Supplier B is the best choice. It offers the lowest price per bag, fast
+delivery and excellent reviews. Supplier A is reliable but more
+expensive. Supplier C is a good middle option.
+```
+
+**What went wrong:** "lowest price per bag" compared a 25 kg bag (B) against a 16 kg bag (A). Per kg, B
+was the most expensive. "Fast delivery" came from B's marketing page, not its contract terms, which say
+deliveries are weekly with a minimum order. "Excellent reviews" was two forum posts. "Best" was never
+defined.
+
+### The fix: criteria first, then a matrix with sources
+
+She writes her criteria and weights before asking.
+
+```
+I run two bakery shops and use about 600 kg of bread flour a week.
+Criteria and weights (total 100):
+  - Cost per kg delivered, including delivery fees: 35
+  - Delivery: frequency and minimum order fit our weekly use: 25
+  - Reliability: missed or late deliveries reported by other bakers: 20
+  - Contract flexibility: notice period, price review clause: 20
+Build a comparison matrix: one row per criterion, one column per
+supplier. In each cell: the value, its unit, and the source (price list,
+email, contract draft, forum post) with a short quote.
+Rules:
+  - Convert all prices to cost per kg; show the calculation.
+  - If a value comes only from marketing text, mark it (MARKETING).
+  - If fewer than 3 independent reviews, mark reliability "too few
+    reviews" instead of scoring it.
+  - Empty cell = "not found". Do not fill gaps with typical values.
+Then score each supplier 1-5 per criterion and give the weighted total.
+```
+
+**Sample output (shortened):**
+
+| Criterion (weight) | Supplier A | Supplier B | Supplier C |
+|---|---|---|---|
+| Cost per kg (35) | 0.82 (16 kg at 13.12, free delivery) | 0.91 (25 kg at 20.75 + 2.00 fee) | 0.85 (25 kg at 21.25) |
+| Delivery (25) | Twice weekly, no minimum (email) | Weekly, minimum 800 kg (contract draft) | Twice weekly, minimum 300 kg (email) |
+| Reliability (20) | 5 reviews, 1 late delivery | too few reviews | 4 reviews, none late |
+| Flexibility (20) | 30-day notice, price fixed 6 months | 90-day notice (contract draft) | not found |
+| Weighted score | 4.3 | 2.6 | 3.9 (one gap) |
+
+### Closing the gap and writing the memo
+
+She emails supplier C about notice terms (answer: 60 days) and then asks:
+
+```
+Using the completed matrix, write a half-page decision memo: the
+recommendation, the two reasons that decide it, the main risk, and what
+would change the decision. Cite matrix cells, not new sources.
+```
+
+```
+Recommendation: Supplier A for 12 months.
+Why: lowest cost per kg delivered, and no minimum order fits our variable
+weekly use.
+Risk: one late delivery reported in 5 reviews; keep C as backup.
+Would change it: if A's price review after 6 months rises above C's
+current price per kg.
+```
+
+### Outcome
+
+The owner signs with A and opens an account with C as a backup. The memo and the matrix go in a folder
+with the price lists, so the six-month price review has a baseline.
+
+**What this shows:** a matrix only works when units are made equal and every cell has a source. The
+cheapest-looking option was the most expensive per kg.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |

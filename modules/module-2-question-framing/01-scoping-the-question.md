@@ -286,6 +286,98 @@ not stated by you
 
 ---
 
+## 🌍 Real-World Scenario: A Business Analyst Is Asked "Why Are Customers Leaving?"
+
+**Role:** product / business analyst
+
+**Context:** A business analyst at the fictional Northwind Meals, a meal-kit subscription company, gets a message from the head of product on Monday: "Churn is up. Find out why customers are leaving and what competitors do about it. Need something for the board pack." The board pack is due in 9 days.
+
+### First try: research the ask as written
+
+```
+Why do customers cancel meal-kit subscriptions, and what do competitors
+do to keep them?
+```
+
+Sample output (abridged):
+
+```
+Common reasons include price, lack of variety, too much packaging and
+time to cook. Competitors use pause options, discounts and flexible
+plans...
+```
+
+**What went wrong:**
+
+- It answered a general industry question. The head of product wanted to know about Northwind's customers.
+- "Churn is up" had no time frame. Up since when, and by how much?
+- "For the board pack" meant one slide and a recommendation, not an essay. The analyst spent two days on a 12-page summary of competitor offers that the board would never read.
+- "What competitors do" pulled in large companies whose public information is mostly marketing, which was hard to verify.
+
+### The fix: scope first, with the person who asked
+
+**Prompt 1: clarifying questions**
+
+```
+My head of product asked: "Churn is up. Find out why customers are
+leaving and what competitors do about it. Need something for the board
+pack." Do not research yet. Ask me up to 6 clarifying questions whose
+answers would change how I research this. Number them.
+```
+
+Sample output:
+
+```
+1. What churn measure and period: monthly cancellations, over which months?
+2. Which customers: all, new (first 3 months), or long-term?
+3. What decision will the board make with this?
+4. What internal data exists: cancellation reasons, surveys, support tickets?
+5. Is competitor research needed, or only as context?
+6. What format and length does the board pack allow?
+```
+
+The analyst takes the six questions to a 10-minute call with the head of product. Answers (illustrative):
+
+```
+1. Monthly cancellations rose from 6% to 8% over the last 3 months.
+2. Mainly customers in their first 3 months.
+3. Whether to fund a "skip a week" feature or a first-month discount.
+4. Cancellation-reason dropdown, exit survey free text, support tickets.
+5. Only: do competitors offer skip-a-week? Yes or no, with a source.
+6. One slide plus one page of backup.
+```
+
+**Prompt 2: the scoped question**
+
+```
+Using these answers, write the scoped question in this format:
+SCOPED QUESTION / AUDIENCE / PURPOSE / TIME / REGION / DEPTH /
+EXCLUSIONS / ASSUMPTIONS
+```
+
+Sample output:
+
+```
+SCOPED QUESTION: What are the top reasons customers in their first 3
+months cancelled in the last 3 months, and does the evidence favour a
+skip-a-week feature or a first-month discount?
+AUDIENCE: Board (non-specialist), via head of product
+PURPOSE: Choose which of two retention options to fund
+TIME: Cancellations in the last 3 months
+REGION: Our current delivery area
+DEPTH: One slide, one backup page
+EXCLUSIONS: Long-term customers; full competitor review (only a yes/no
+on skip-a-week for 3 named competitors, from their public pages)
+ASSUMPTIONS: Cancellation reasons in the dropdown are filled in for most
+cancellations (check the completion rate first)
+```
+
+**Outcome:** checking the assumption showed the dropdown was skipped by 45% of cancellers (illustrative), so the analyst added exit-survey text to the sources. The top reason for new customers was "too many boxes when I'm away", which points to skip-a-week. The board pack was one slide, delivered in 5 days.
+
+**Lesson:** a vague ask from a senior person usually hides a specific decision. Ask for the decision, the time window and the format before researching, and test the assumptions the scope depends on.
+
+---
+
 ## ⚠️ Common Mistakes
 
 | Mistake | Symptom | Fix |

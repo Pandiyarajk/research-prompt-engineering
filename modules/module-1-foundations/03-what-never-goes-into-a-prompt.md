@@ -112,7 +112,7 @@ The AI can explain error 500 just as well from the second line.
 Why is this failing? Here's the full log:
 
 2026-11-03 10:42:07 user=jane.doe@example.com ip=192.0.2.40
-connecting to db01.example.internal:5432 password=Summer2026!
+connecting to db01.example.internal:5432 password=FAKE-example-pass2
 ERROR: authentication failed for user "app_admin"
 ```
 
@@ -147,9 +147,21 @@ one check for each.
 
 ## 🛠️ Worked Example 1 (technical): Redacting a Bug Report Before Research
 
-**Situation:** A QA engineer at the fictional Northwind Logistics wants to research why a scheduled export job fails on some nights. The bug report contains customer names, server names and a connection string.
+**Situation:** A QA engineer at the fictional Northwind Logistics wants to research why the nightly invoice export job fails on some nights. The bug report was pasted from the ticket system and the job log. It contains a customer name, a server name, an internal IP address, a connection string and a colleague's email. All values below are made up for this lesson.
 
-**Step 1: Ask the AI to find sensitive items, without pasting the real file**
+The raw report (never pasted into an external tool):
+
+```
+Export job INV-EXPORT failed 3 of the last 10 nights (02:00 run).
+Customer: Fabrikam Retail (largest account, 40k invoices/night).
+Host: nwl-batch-07.corp.northwind.example (192.0.2.47)
+Error: "Timeout expired. The timeout period elapsed prior to completion."
+Conn: Server=nwl-sql-02;Database=Billing;User Id=export_svc;Password=FAKE-example-pass1
+Reported by: j.doe@northwind.example
+Note: failures only on nights when the backup job overruns.
+```
+
+**Step 1: Find the sensitive items**
 
 A safe pattern is to let a local or approved tool, or your own eyes, do the first pass. If your organisation approves the tool for this data, you can use a redaction prompt on the text. Otherwise do this step by hand with the same checklist.
 
@@ -174,32 +186,57 @@ Text:
 Sample output (illustrative):
 
 ```
-| # | Exact text            | Category        | Suggested placeholder |
-|---|-----------------------|-----------------|-----------------------|
-| 1 | (customer name)       | customer        | [CUSTOMER_1]          |
-| 2 | (server name)         | infrastructure  | [HOST_1]              |
-| 3 | (connection string)   | secret          | [SECRET]              |
-| 4 | (engineer's email)    | personal data   | [PERSON_1]            |
+| # | Exact text                              | Category        | Placeholder  |
+|---|-----------------------------------------|-----------------|--------------|
+| 1 | Fabrikam Retail                         | customer        | [CUSTOMER_1] |
+| 2 | nwl-batch-07.corp.northwind.example     | infrastructure  | [HOST_1]     |
+| 3 | 192.0.2.47                              | infrastructure  | [IP_1]       |
+| 4 | Server=nwl-sql-02;...;Password=...      | secret          | [SECRET]     |
+| 5 | j.doe@northwind.example                 | personal data   | [PERSON_1]   |
 ```
 
-The engineer keeps the mapping table **locally** and never pastes it into later steps.
+The engineer keeps the mapping table **locally** and never pastes it into later steps. Because the password has now been seen outside a vault, they also ask the owner to rotate it: redaction protects the prompt, not the ticket where it was already written down.
 
 **Step 2: Check the redaction yourself**
 
-Automated redaction misses things: names inside file paths, IDs inside URLs, a second spelling of the same host. Read the redacted text line by line. Search it for "@", "password", "key", "token" and digits that look like an IP address.
+Automated redaction misses things: names inside file paths, IDs inside URLs, a second spelling of the same host. Here the tool replaced the whole connection string with `[SECRET]`, which is right. But the full job log has 300 more lines, and the server name `nwl-sql-02` appears in two of them on its own. The tool only saw the summary, so the engineer must check the rest. Search the redacted text for "@", "password", "key", "token", internal name patterns (`nwl-`) and digits that look like an IP address.
+
+The clean text:
+
+```
+Export job INV-EXPORT failed 3 of the last 10 nights (02:00 run).
+Customer: [CUSTOMER_1] (largest account, 40k invoices/night).
+Host: [HOST_1] ([IP_1])
+Error: "Timeout expired. The timeout period elapsed prior to completion."
+Conn: [SECRET]
+Reported by: [PERSON_1]
+Note: failures only on nights when the backup job overruns.
+```
 
 **Step 3: Research with the clean text**
 
 ```
 Using the redacted bug report below, list the possible causes of a
-scheduled export job that fails on some nights but not others. Group causes
-by: timing, resources, data volume, external dependencies. For each, give
-one log line or metric I should check.
+scheduled export job that fails with a database timeout on some nights
+but not others. Group causes by: timing, resources, data volume, external
+dependencies. For each, give one log line or metric I should check.
 
 <redacted report>
 ```
 
-**What redaction gave:** the same research value, with no customer, person, host or secret exposed. If the analysis later needs a real value, the engineer maps it back on their own machine.
+Sample output (abridged, illustrative):
+
+```
+Timing: overlap with the backup window. Check: backup end time vs export
+start time on failed and passed nights.
+Resources: locks or I/O contention during backup. Check: blocked-session
+count and disk queue length between 02:00 and 03:00.
+Data volume: larger batches on month-end nights. Check: invoice count
+per run against pass/fail.
+External: none indicated by the report.
+```
+
+**What redaction gave:** the same research value, with no customer, person, host or secret exposed. The useful clue (backup overruns) survived because it is a pattern, not an identity. If the analysis later needs a real value, the engineer maps it back on their own machine.
 
 ---
 
@@ -247,6 +284,83 @@ Sample output (abridged):
 ```
 
 **What the rewrite gave:** better advice, because the prompt describes the situation clearly, and no one's private information was shared.
+
+---
+
+## 🌍 Real-World Scenario: An Engineering Manager Summarises a Team Survey
+
+**Role:** engineering manager
+
+**Context:** An engineering manager at the fictional Contoso Software runs an anonymous quarterly survey for a team of 14. This quarter there are 41 free-text comments. The manager wants to find the main themes and research good practice for the top two before a team meeting on Thursday. The survey tool exported a spreadsheet.
+
+### First try: paste the export
+
+```
+Summarise the main themes in these survey comments and suggest what I
+should do about each.
+
+<all 41 rows pasted, with columns: Timestamp | Team | Role | Comment>
+```
+
+**What went wrong:**
+
+- The survey was anonymous, but the export kept `Team` and `Role`. With 14 people, "Team: Mobile, Role: Senior QA" pointed at exactly one person. Pasting it undid the anonymity the team was promised.
+- Two comments named colleagues ("since Sam joined, standups run 40 minutes"). One mentioned a health condition.
+- One comment quoted a customer contract value.
+- The company's AI policy allows internal documents in the approved assistant but not personal data about named staff. The manager had not checked which tool this was.
+
+Nothing bad was published, but the data had left the manager's control. They reported it to the team that owns the AI policy, as that policy asks, and started again.
+
+### The fix: strip, generalise, then research
+
+**Step 1: Remove what the task does not need (locally, before any AI)**
+
+In the spreadsheet the manager deletes the `Timestamp`, `Team` and `Role` columns. Research on themes does not need them.
+
+**Step 2: Generalise the comments by hand**
+
+| Original pattern | Replaced with |
+|---|---|
+| A colleague's name | "a teammate" |
+| A health detail | removed entirely |
+| A customer or contract value | "a large customer" |
+| A project code name | "project A" |
+
+This took 15 minutes for 41 comments. The manager kept no mapping, because the meaning did not need one.
+
+**Step 3: Theme the clean comments**
+
+```
+Below are 41 anonymised survey comments from a software team. Group them
+into at most 6 themes. For each theme give: a short name, how many
+comments fit it, and 2 representative quotes copied exactly.
+Do not guess who wrote anything. Do not suggest actions yet.
+
+<cleaned comments>
+```
+
+Sample output (illustrative):
+
+```
+1. Meeting overload (12): "standups run far too long"; "three status
+   meetings say the same thing"
+2. Unclear priorities (9): "priorities change mid-sprint without notice"
+3. Flaky test pipeline (7): "I rerun the pipeline twice before I trust it"
+...
+```
+
+**Step 4: Research the top two themes, with no team data at all**
+
+```
+I manage a team of about 14 engineers. Survey feedback says meetings take
+too much time and priorities change mid-sprint. Suggest 3 practices for
+each problem that teams commonly use, with the trade-off of each, and
+what I could measure after one month to see if it helped.
+```
+
+**Outcome:** the manager brought 6 themes and 6 practical options to the meeting. The team picked two (a 15-minute standup timebox and a single weekly priority note). Nobody's comment could be traced back to them, and the research prompts contained no data about the team at all.
+
+**Lesson:** "anonymous" data often is not. Small groups plus metadata columns identify people. Remove columns first, generalise text second, and ask the research question in general terms last.
 
 ---
 

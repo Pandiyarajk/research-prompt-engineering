@@ -157,8 +157,10 @@ Query set:
 
 ## 🛠️ Worked Example 1 (technical): Why Does a Test Fail Only in CI?
 
-**Situation.** An automation engineer has a browser test that passes locally and fails about
-one run in five in CI. The scoped question: "What are the documented causes of intermittent
+**Situation.** An automation engineer at Northwind Logistics owns the test
+`checkout_applies_discount`. It passes on every laptop and fails about one run in five in the CI
+pipeline with "element not clickable" (illustrative rate). The team's browser test tool is
+called "Steadyhand" here (fictional name; the method works for any tool). The scoped question: "What are the documented causes of intermittent
 failures for this kind of test in headless CI runs, and which apply to our setup?" This
 example focuses on sub-question 1: "What causes are documented by the test tool's maintainers?"
 
@@ -193,9 +195,9 @@ Leads:
 - Issue tracker label "flaky".
 
 Proposed round 2 queries:
-1. <tool> actionability checks timeout CI
-2. <tool> issue tracker label flaky headless
-3. <tool> docs CI resources workers
+1. Steadyhand actionability checks timeout CI
+2. Steadyhand issue tracker label:flaky headless
+3. Steadyhand docs CI resources workers
 ```
 
 ### Round 2
@@ -204,7 +206,7 @@ The engineer replies:
 
 ```
 Continue with round 2, but replace query 3 with:
-"<tool> docs continuous integration recommended workers"
+"Steadyhand docs continuous integration recommended workers"
 Park the font-rendering conflict for Module 5 verification.
 ```
 
@@ -238,8 +240,9 @@ used that vocabulary and found the CI-specific cause, which was the real one for
 
 ## 🛠️ Worked Example 2 (general): Planning a Trip With a Visa Question
 
-**Situation.** A traveller plans a two-week trip to a country they have not visited and must
-know whether they need a visa. Sub-question: "Do holders of my passport need a visa for a
+**Situation.** A traveller plans a two-week holiday to Valdoria (a fictional country, so no
+real entry rule is implied) and must know whether they need a visa. Flights are booked for six
+weeks from now. Sub-question: "Do holders of my passport need a visa for a
 14-day tourist stay, and what is the official application route?"
 
 ### Round 1
@@ -271,9 +274,9 @@ Leads:
 - The foreign ministry's own name for the scheme.
 
 Proposed round 2 queries:
-1. <country> electronic travel authorisation official
-2. <country> ministry of foreign affairs visa exemption list
-3. <country> embassy <your country> tourist entry requirements
+1. Valdoria electronic travel authorisation official site
+2. Valdoria ministry of foreign affairs visa exemption list
+3. Valdoria embassy "tourist" entry requirements 14 days
 ```
 
 ### Round 2
@@ -309,6 +312,94 @@ Run ONE round. Then return:
 Pause until I reply "continue", "stop" or give changes.
 Put side topics in a "Parked" list; do not search them.
 ```
+
+---
+
+## 🌍 Real-World Scenario
+
+**Role:** product / business analyst
+**Organisation:** Litware Scheduling (fictional), which sells appointment booking software
+
+### Context
+
+Sales says customers keep asking for "two-way calendar sync". The product manager asks the
+analyst: "Which of our three main competitors offer it, on which plans, and since when?" The
+competitors are fictional: Wingtip Bookings, Lucerne Appointments and Margie's Planner. The
+answer goes into a roadmap review in two weeks. Details below are illustrative.
+
+### First try: one big search
+
+```
+Which booking software competitors offer two-way calendar sync?
+Compare Wingtip Bookings, Lucerne Appointments and Margie's Planner.
+```
+
+**What went wrong.** The AI returned a neat table: all three "support two-way sync". It cited a
+"top booking tools" listicle for two of them. When the analyst checked, one competitor's own help
+page said its sync was one-way only (bookings pushed to the calendar, nothing read back). The
+listicle had used the phrase loosely. One round, no gap report, and a wrong cell that would have
+gone straight into a roadmap slide.
+
+### The fix: a loop with a gap report
+
+```
+Sub-question 2: "Does each competitor offer two-way calendar sync
+(reads busy times AND writes bookings), on which plan tiers, and when
+was it released?"
+Source rule: deciding sources are each competitor's own help centre,
+pricing page and release notes. Review sites and listicles are leads
+only.
+Stop condition: all 3 competitors have direction, plan tier and a
+release date or "not stated", each from a primary source, OR 3 rounds.
+Run ONE round, return the gap report, then pause.
+```
+
+Round 1 gap report (illustrative):
+
+```
+Answered:
+- Wingtip: reads and writes; help centre page "Calendar connections"
+  (primary). Plan tier: not found yet.
+Missing:
+- Lucerne: only a listicle says "two-way"; no primary source yet.
+- Margie's Planner: pricing page says "calendar sync", direction not
+  stated.
+Conflicts:
+- Listicle says Lucerne is two-way; Lucerne forum post says busy
+  times are not read.
+Leads:
+- Vendors use "availability sync", "conflict checking", "busy times".
+Proposed round 2 queries:
+1. Lucerne Appointments help "busy times" OR "conflict checking"
+2. Margie's Planner "availability sync" release notes
+3. Wingtip Bookings pricing "calendar connections" plan
+```
+
+### Round 2 and the analyst's change
+
+The analyst noticed the dates were missing everywhere and added one query before continuing:
+
+```
+Continue with round 2. Add query 4: each vendor's release notes or
+changelog for "calendar", newest first. Park pricing history; we only
+need the current tiers.
+```
+
+Round 2 confirmed that Lucerne's sync is one-way, with two-way listed as "coming soon" on its
+public roadmap page (a primary source for intent, not for delivery). Margie's Planner had added
+two-way sync in a release note dated earlier that year. Wingtip offered it on its top two tiers
+only. The stop condition was met after round 2, apart from one release date marked "not stated".
+
+### Outcome
+
+The roadmap slide said "2 of 3 competitors offer true two-way sync; the third announces it",
+with a link per cell. The product manager asked how sure the analyst was about Lucerne's
+roadmap item. The answer was ready: Medium confidence, because a roadmap page is a statement of
+intent. The analyst also kept the vendor vocabulary ("busy times", "availability sync"), which
+became the wording of Litware's own feature spec.
+
+**Lesson for you.** The conflict in round 1 was the most valuable line in the gap report. A
+single search would have hidden it inside a confident table.
 
 ---
 
