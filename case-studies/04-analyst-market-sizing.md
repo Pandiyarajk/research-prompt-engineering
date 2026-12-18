@@ -142,7 +142,8 @@ couriers.
 | 4 | Q5 | Regional courier spend is 310 million per year | "Riverton courier market: 310m (2025)" | R2 Urban Logistics Outlook | example.net/ulo-2026 | 2026-02-15 | 2026-12-01 | S |
 | 5 | Q6 | 12% of courier spend is same-day under 10 km | "Same-day intra-city share: 12%" | R2 p.41 | example.net/ulo-2026 | 2026-02-15 | 2026-12-01 | S |
 | 6 | Q6 | Same-day local share is "nearly a third" | "nearly a third of all deliveries are now same-day" | R5 news article | example.com/news/riverton-boom | 2026-06-03 | 2026-12-01 | S |
-| 7 | Q7 | About 60% of same-day local jobs suit a bike (under 15 kg) | "61% of jobs under 15 kg" | R4 survey, Q8 | pack | 2026-11-28 | 2026-12-01 | P |
+| 7 | Q7 | 61% of same-day local jobs are under 15 kg (weight only; size and distance not covered) | "61% of jobs under 15 kg" | R4 survey, Q8 | pack | 2026-11-28 | 2026-12-01 | P |
+| 8 | SOM (added in review) | PedalPost reached about 5% of its home-city market after year one (illustrative) | "Year-one share, home city: 4.8% of same-day local jobs" | PedalPost internal report, n = 1 city | pack | 2026-01-10 | 2026-12-01 | P |
 
 ---
 
@@ -214,7 +215,8 @@ from 27 people. Second: SOM of 10% in year one; what is it based on? Missing: co
 ```
 
 Leah added a competitor note ("three courier firms named in rate cards; share unknown") and
-lowered the SOM to 3% to 8%, citing PedalPost's own share in its home city after year one.
+lowered the SOM to 3% to 8%, citing PedalPost's own share in its home city after year one (row 8,
+one city only, so Low confidence).
 
 ---
 
@@ -224,16 +226,18 @@ lowered the SOM to 3% to 8%, citing PedalPost's own share in its home city after
 >
 > | Level | Low | Mid | High | Confidence |
 > |---|---|---|---|---|
-> | TAM, annual spend | 5m | 20m to 37m | 74m | Medium (two methods agree within range) |
-> | SAM, bike-suitable (about 60% [7]) | 3m | 12m to 22m | 44m | Medium |
-> | SOM, year one (3% to 8% of SAM) | 0.1m | 0.4m to 1.8m | 3.5m | Low |
+> | TAM, annual spend | 5m | 20m to 37m | 74m | Medium (top-down is 1.9x the bottom-up mid, inside the factor-2 criterion) |
+> | SAM, bike-suitable (about 60% [7], weight only) | 3m | 12m to 22m | 44m | Medium |
+> | SOM, year one (3% to 8% of SAM [8]) | 0.1m | 0.4m to 1.8m | 3.5m | Low |
 >
 > **How we got here.** Bottom-up: businesses [1] x share sending [2] x deliveries per month [R4]
 > x price [3]. Top-down: regional courier spend [4] x same-day local share [5]. The top-down
-> figure (37m) falls inside the bottom-up range.
+> figure (37m) is 1.9 times the bottom-up mid (20m), inside our factor-2 success criterion. Low and
+> High multiply all the low or all the high inputs, so they are extremes, not likely values.
 >
 > **Biggest uncertainty.** Deliveries per business, from a 62-person survey. A 200-person survey
-> would narrow the range most.
+> would narrow the range most. The survey reached our own network, so it may over-represent
+> businesses that already use couriers, which would push the bottom-up figure up.
 >
 > **Not used.** A news figure of "nearly a third" [6]: national, counts deliveries, not spend.
 >

@@ -88,7 +88,7 @@ Assumption 1 turns a cost question into a compliance question too. Dana adds a s
 Create a research plan. Sub-questions: [PASTE].
 Pack: P1 FlagHarbor quote (PDF), P2 ToggleWorks quote (PDF), P3 FlagHarbor data processing
 terms, P4 internal build estimate (spreadsheet by our senior engineer), P5 our incident log
-for the last year. Live search allowed for vendor public docs and status history.
+for the last year, P6 our analytics note on monthly flag evaluations. Live search allowed for vendor public docs and status history.
 For each sub-question: sources, P/S, order. Flag vendor self-claims and internal estimates
 that have not been reviewed.
 ```
@@ -141,6 +141,8 @@ engineer, who revises P4 (now P4b).
 | 5 | Q4 | Build estimate revised from 10 to 28 working days | "Revised total: 28d (adds audit, rollouts, mobile SDK, access control)" | P4b internal estimate | pack | 2026-11-19 | 2026-11-20 | P |
 | 6 | Q1 | Team leads require audit log and percentage rollouts | "Audit log is a must for us. Percentage rollout too." | Team lead notes | pack | 2026-11-18 | 2026-11-20 | P |
 | 7 | Q5 | FlagHarbor reported 2 incidents over 1 hour in 12 months | "Degraded flag delivery, 74 min" and "API outage, 63 min" | FlagHarbor status page | status.flagharbor.example.com | 2026-11-20 | 2026-11-20 | S |
+| 8 | Q2 | Our traffic is about 40M flag evaluations per month (illustrative) | "Average 40.3M evaluations/month, last 6 months" | P6 analytics note | pack | 2026-11-15 | 2026-11-20 | P |
+| 9 | Q4 | Build cost basis: day rate 900, maintenance 1 to 2 days per month (illustrative) | "Loaded day rate 900. Expect 1-2 maintenance days/month." | P4b internal estimate | pack | 2026-11-19 | 2026-11-20 | P |
 
 ---
 
@@ -156,7 +158,7 @@ cover our real usage? Show the arithmetic for a 3-year total.
 **Sample output (excerpt)**
 
 ```
-Row 2: Usage clause matters. Our traffic (from P5 analytics note) is about 40M evaluations per
+Row 2: Usage clause matters. Our traffic (row 8, P6 analytics note) is about 40M evaluations per
 month (illustrative). 35M extra x 0.10 per 1,000 = 3,500/month. Real cost is about 4,200/month,
 not 700. Confidence: High (arithmetic from the quote's own terms).
 Row 4: Missing. ToggleWorks cannot be recommended until residency is confirmed.
@@ -170,7 +172,8 @@ number came straight from the headline price. The Verify prompt forced the arith
 the usage clause: at our traffic, ToggleWorks is the **most expensive** vendor, roughly 150,000
 over three years against FlagHarbor's 43,200 (illustrative). A second problem surfaced too: the
 build option's "two weeks" came from an unreviewed estimate that left out the must-haves the team
-leads listed (rows 5, 6). Two of the three options changed position after verification.
+leads listed (rows 5, 6). After verification ToggleWorks moved from cheapest to most expensive, and the build option grew from
+two weeks to about six weeks of work.
 
 ---
 
@@ -224,9 +227,9 @@ risk with the quote's 12-month price lock as mitigation.
 >
 > | Option | 3-year cost (range, illustrative) | Usable in | Data in our region | Main risk |
 > |---|---|---|---|---|
-> | Build | 70,000 to 110,000 incl. maintenance [5] | 6 to 8 weeks [5] | Yes | Takes capacity we do not have next quarter |
-> | FlagHarbor | 43,200 to 48,000 [1] | 1 week | Yes, by contract [3] | Vendor outage [7] |
-> | ToggleWorks | 140,000 to 160,000 at our traffic [2] | 1 week | Not confirmed [4] | Usage-based cost growth |
+> | Build | 58,000 to 90,000 incl. maintenance [5, 9] | 6 to 8 weeks (28 days of work [5], plus review and rollout, assumption) | Yes | Takes capacity we do not have next quarter |
+> | FlagHarbor | 43,200 to 48,000 [1] | 1 week (assumption) | Yes, by contract [3] | Vendor outage [7] |
+> | ToggleWorks | 140,000 to 160,000 at our traffic [2, 8] | 1 week (assumption) | Not confirmed [4] | Usage-based cost growth |
 >
 > *Feature flag:* a switch that turns a feature on or off for chosen users without releasing code.
 >
